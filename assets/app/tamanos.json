@@ -1,0 +1,199 @@
+{
+ "tam": {
+  "vivo": [
+   1600,
+   877
+  ],
+  "comp": [
+   1600,
+   877
+  ],
+  "micro": [
+   1600,
+   877
+  ],
+  "dinamica": [
+   1600,
+   877
+  ],
+  "sim": [
+   1600,
+   877
+  ],
+  "simfija": [
+   1600,
+   877
+  ],
+  "rig": [
+   1600,
+   877
+  ],
+  "adel": [
+   1600,
+   877
+  ],
+  "clasif": [
+   1600,
+   877
+  ],
+  "datos": [
+   1600,
+   877
+  ],
+  "tandas": [
+   1600,
+   877
+  ],
+  "setup": [
+   1600,
+   877
+  ],
+  "inicio": [
+   1600,
+   877
+  ],
+  "ejercicios": [
+   1600,
+   877
+  ],
+  "perfil": [
+   1600,
+   877
+  ],
+  "comunidad": [
+   1600,
+   877
+  ],
+  "tienda": [
+   1600,
+   877
+  ],
+  "neumaticos": [
+   1600,
+   877
+  ],
+  "suspension": [
+   1600,
+   877
+  ],
+  "general": [
+   1600,
+   877
+  ],
+  "comp-delta": [
+   1600,
+   93
+  ],
+  "comp-vel": [
+   1600,
+   292
+  ],
+  "comp-tramos": [
+   1590,
+   36
+  ],
+  "ia-panel": [
+   469,
+   1055
+  ],
+  "sim-cab": [
+   1214,
+   112
+  ],
+  "sim-vel": [
+   1214,
+   330
+  ],
+  "sim-pedales": [
+   1214,
+   228
+  ],
+  "sim-ruedas": [
+   1214,
+   232
+  ],
+  "sim-mapa": [
+   250,
+   232
+  ],
+  "clasif-tarjeta": [
+   1600,
+   162
+  ],
+  "presiones": [
+   1600,
+   378
+  ],
+  "micro-tabla": [
+   1600,
+   409
+  ],
+  "hud-gg": [
+   250,
+   168
+  ],
+  "hud-gasolina": [
+   360,
+   180
+  ],
+  "hud-delta": [
+   300,
+   100
+  ]
+ },
+ "vivo_capas": {
+  "ancho": 1539,
+  "alto": 844,
+  "piezas": [
+   {
+    "clase": "Cabecera",
+    "x": 0,
+    "y": 3,
+    "w": 1539,
+    "h": 64
+   },
+   {
+    "clase": "BarraNavegacion",
+    "x": 0,
+    "y": 67,
+    "w": 68,
+    "h": 777
+   },
+   {
+    "clase": "ControlesGrabacion",
+    "x": 92,
+    "y": 126,
+    "w": 1423,
+    "h": 35
+   },
+   {
+    "clase": "BarraDelta",
+    "x": 92,
+    "y": 182,
+    "w": 1423,
+    "h": 76
+   },
+   {
+    "clase": "BarraDelta",
+    "x": 92,
+    "y": 270,
+    "w": 1423,
+    "h": 76
+   },
+   {
+    "clase": "PanelTiempos",
+    "x": 92,
+    "y": 407,
+    "w": 520,
+    "h": 397
+   },
+   {
+    "clase": "GraficosEnVivo",
+    "x": 628,
+    "y": 407,
+    "w": 887,
+    "h": 397
+   }
+  ]
+ }
+}

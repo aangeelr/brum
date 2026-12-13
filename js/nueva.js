@@ -1,270 +1,193 @@
-// Brum · web nueva. La app se queda fija y va pasando por sus pantallas al bajar,
-// con datos reales (js/datos.js: vuelta de Oulton Park; js/trazados.js: Oulton y Spa de la app).
+// Brum · web nueva (prueba 2).
+// Una ventana real de Brum en el centro. Al bajar, anime.js mueve una línea de tiempo enganchada al scroll:
+// la ventana se levanta, se desmonta en capas, suelta el HUD, cambia de pantalla girando, se acerca a un detalle,
+// saca piezas de la simulación y acaba en un carrusel con todas las pantallas.
+// Todas las imágenes y el vídeo son capturas de la app (código fuente) con datos reales grabados.
 (() => {
-  const { animate, stagger, splitText, createTimeline, onScroll, svg } = window.anime;
-  const D = window.BRUM_DATOS, TZ = window.BRUM_TRAZADOS;
+  const { createTimeline, onScroll, animate, stagger, splitText } = window.anime;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const MENOS = "−";
-  const fmt = (x, d = 1) => x.toFixed(d).replace(".", ",");
-  const conSigno = (x) => (x < 0 ? MENOS : "+") + Math.abs(x).toFixed(3);
 
-  function interp(xs, ys, x) {
-    if (x <= xs[0]) return ys[0];
-    if (x >= xs[xs.length - 1]) return ys[ys.length - 1];
-    let a = 0, b = xs.length - 1;
-    while (b - a > 1) { const m = (a + b) >> 1; (xs[m] <= x ? (a = m) : (b = m)); }
-    const k = (x - xs[a]) / (xs[b] - xs[a]);
-    return ys[a] + k * (ys[b] - ys[a]);
-  }
+  const recorrido = $("[data-recorrido]"), V = $("[data-ventana]"), video = $("[data-video]");
+  const cara = (n) => $(`[data-cara="${n}"]`);
+  const ANCHO = 1924, ALTO = 1055;           // tamaño de las capturas
+  const VIDEO_X = 1600 / 1539;               // píxel lógico de Qt → píxel del vídeo (la ventana medía 1539 × 844)
+  const A_1924 = 1924 / 1539;                // píxel lógico de Qt → píxel de la captura
 
-  // ---------- Circuitos en SVG (eje y del mapa hacia arriba → se invierte) ----------
-  function circuito(el) {
-    const T = TZ[el.dataset.circuito];
-    const minX = Math.min(...T.x), maxX = Math.max(...T.x), minY = Math.min(...T.y), maxY = Math.max(...T.y);
-    const s = 92 / Math.max(maxX - minX, maxY - minY);
-    const ox = (100 - (maxX - minX) * s) / 2, oy = (100 - (maxY - minY) * s) / 2;
-    const d = T.x.map((x, i) => (i ? "L" : "M") + (ox + (x - minX) * s).toFixed(2) + " " + (oy + (maxY - T.y[i]) * s).toFixed(2)).join("") + "Z";
-    const NS = "http://www.w3.org/2000/svg";
-    const mk = (tag, cls) => { const n = document.createElementNS(NS, tag); n.setAttribute("class", cls); el.appendChild(n); return n; };
-    const pista = mk("path", "pista");
-    pista.setAttribute("d", d);
-    for (const p of [pista]) { p.setAttribute("fill", "none"); p.setAttribute("stroke-linejoin", "round"); }
-    const r = { el, pista, largo: T.largo };
-    if (el.closest(".nv-portada") || el.hasAttribute("data-optima")) {
-      r.traza = mk("path", "traza");
-      r.traza.setAttribute("d", d);
-      r.traza.setAttribute("fill", "none");
+  // ---------- En vivo: el vídeo real y sus piezas, que se dibujan desde el mismo vídeo ----------
+  // Sitio de cada pieza dentro de la ventana (px lógicos de Qt, sacados de la app al grabar) y cuánto sale hacia ti al desmontar.
+  const PIEZAS_VIVO = [
+    { x: 0, y: 3, w: 1539, h: 64, z: 40 },          // cabecera
+    { x: 0, y: 67, w: 68, h: 777, z: 110 },         // menú de la izquierda
+    { x: 92, y: 126, w: 1423, h: 35, z: 70 },       // simulador y grabación
+    { x: 92, y: 182, w: 1423, h: 76, z: 240 },      // delta
+    { x: 92, y: 270, w: 1423, h: 76, z: 170 },      // delta de combustible
+    { x: 92, y: 407, w: 520, h: 397, z: 290 },      // tiempos y sectores
+    { x: 628, y: 407, w: 444, h: 199, z: 380 },     // pedales
+    { x: 1072, y: 407, w: 443, h: 199, z: 330 },    // velocidad
+    { x: 628, y: 606, w: 444, h: 198, z: 350 },     // volante
+    { x: 1072, y: 606, w: 443, h: 198, z: 410 },    // rpm y marcha
+  ];
+  const caja = $("[data-piezas-vivo]");
+  const lienzos = PIEZAS_VIVO.map((p) => {
+    const c = document.createElement("canvas");
+    c.width = Math.round(p.w * VIDEO_X); c.height = Math.round(p.h * VIDEO_X);
+    for (const [k, v] of Object.entries({ x: p.x, y: p.y, w: p.w, h: p.h })) c.style.setProperty("--" + k, v * A_1924);
+    caja.appendChild(c);
+    return { c, g: c.getContext("2d"), p };
+  });
+  function pintaPiezas() {
+    if (video.readyState >= 2 && +lienzos[0].c.style.opacity > 0) {
+      for (const { c, g, p } of lienzos) g.drawImage(video, p.x * VIDEO_X, p.y * VIDEO_X, c.width, c.height, 0, 0, c.width, c.height);
     }
-    if (el.hasAttribute("data-punto") || el.hasAttribute("data-optima") || el.closest(".nv-portada")) {
-      r.coche = mk("circle", "coche");
-      r.coche.setAttribute("r", el.closest(".nv-portada") ? "1.1" : "2.2");
-      r.coche.style.fill = el.closest(".nv-portada") ? "#FF5A00" : "";
-      r.L = pista.getTotalLength();
-      r.pon = (frac) => { const p = pista.getPointAtLength(((frac % 1) + 1) % 1 * r.L); r.coche.setAttribute("cx", p.x); r.coche.setAttribute("cy", p.y); };
-      r.pon(0);
+    requestAnimationFrame(pintaPiezas);
+  }
+  requestAnimationFrame(pintaPiezas);
+  new IntersectionObserver(([e]) => (e.isIntersecting ? video.play().catch(() => {}) : video.pause())).observe(recorrido);
+
+  // ---------- El carrusel del final: todas las pantallas ----------
+  const MURO = ["vivo", "comp", "micro", "general", "neumaticos", "suspension", "sim", "simfija", "rig", "adel", "clasif", "datos", "tandas", "setup", "inicio", "ejercicios"];
+  const anillo = $("[data-anillo]");
+  MURO.forEach((n) => { const i = new Image(); i.src = `assets/app/${n}.webp`; i.alt = ""; i.loading = "lazy"; anillo.appendChild(i); });
+
+  // Con «menos movimiento» en el sistema se mantiene: todo lo mueve tu propio scroll, nada se anima solo
+  // salvo el vídeo de la app (que ya se para fuera de la vista).
+
+  // ---------- La línea de tiempo enganchada al scroll (10 000 = todo el recorrido) ----------
+  let tl = null;
+  const CAPITULOS = [700, 2200, 3000, 4600, 5400, 7200, 8400, 10000];   // inicio de cada capítulo
+  function construye() {
+    if (tl) { tl.revert(); }
+    const vw = V.offsetWidth, vh = V.offsetHeight;
+    const R = (vw * 0.42 * MURO.length) / (2 * Math.PI) * 1.08;           // radio del carrusel
+    $$("img", anillo).forEach((im, i) => (im.style.transform = `rotateY(${(i * 360) / MURO.length}deg) translateZ(${R}px)`));
+
+    tl = createTimeline({
+      defaults: { ease: "inOutQuad", duration: 300 },
+      autoplay: onScroll({ target: recorrido, enter: { target: "top", container: "top" }, leave: { target: "bottom", container: "bottom" }, sync: 0.12 }),
+      onUpdate: (t) => marcaPunto(t.currentTime),
+    });
+
+    // Rótulos de cada capítulo: entran desde abajo y se van hacia arriba
+    const cap = (n, ini, fin) => {
+      const el = $(`[data-cap="${n}"]`);
+      tl.add(el, { opacity: [0, 1], translateY: [40, 0], duration: 220, ease: "outQuad" }, ini);
+      if (fin) tl.add(el, { opacity: [1, 0], translateY: [0, -40], duration: 180, ease: "inQuad" }, fin - 180);
+    };
+    // Cambio de pantalla: la ventana gira de canto, se cambia la cara y vuelve
+    const gira = (de, a, t) => {
+      tl.add(V, { rotateY: [0, 88], duration: 180, ease: "inQuad" }, t)
+        .add(cara(de), { opacity: [1, 0], duration: 1 }, t + 180)
+        .add(cara(a), { opacity: [0, 1], duration: 1 }, t + 181)
+        .add(V, { rotateY: [-88, 0], duration: 220, ease: "outBack(1.2)" }, t + 182);
+    };
+
+    // 0 · Portada: la ventana está tumbada y se levanta
+    tl.add(V, { rotateX: [62, 0], rotateZ: [-18, 0], scale: [0.66, 1], translateY: [vh * 0.32, 0], translateX: [vw * 0.12, 0], duration: 700, ease: "inOutCubic" }, 0)
+      .add("[data-portada]", { opacity: [1, 0], translateY: [0, -160], duration: 450 }, 150)
+      .add("[data-baja]", { opacity: [1, 0], duration: 150 }, 0);
+
+    // 1 · En vivo: se desmonta en capas y se vuelve a montar
+    cap(1, 700, 2200);
+    tl.add(V, { rotateY: [0, -32], rotateX: [0, 16], scale: [1, 0.8], duration: 500, ease: "inOutCubic" }, 950)
+      .add(lienzos.map((l) => l.c), { opacity: [0, 1], duration: 60 }, 950)
+      .add(video, { opacity: [1, 0.25], duration: 400 }, 1000)
+      .add(lienzos.map((l) => l.c), { translateZ: (el, i) => [0, PIEZAS_VIVO[i].z * 1.5], duration: 480, delay: stagger(25), ease: "outCubic" }, 980)
+      .add(lienzos.map((l) => l.c), { translateZ: 0, duration: 380, delay: stagger(20, { from: "last" }), ease: "inCubic" }, 1780)
+      .add(video, { opacity: 1, duration: 300 }, 1900)
+      .add(V, { rotateY: 0, rotateX: 0, scale: 1, duration: 400, ease: "inOutCubic" }, 1800)
+      .add(lienzos.map((l) => l.c), { opacity: 0, duration: 40 }, 2200);
+
+    // 2 · HUD: tres piezas salen de la ventana y se quedan flotando alrededor
+    cap(2, 2250, 3000);
+    const HUD = { delta: [-vw * 0.26, -vh * 0.56, 260], gg: [vw * 0.16, -vh * 0.58, 200], gasolina: [vw * 0.02, vh * 0.52, 320] };
+    tl.add(V, { scale: [1, 0.6], rotateX: [0, 10], duration: 350 }, 2250);
+    for (const [k, [x, y, z]] of Object.entries(HUD)) {
+      const el = $(`[data-hud="${k}"]`);
+      tl.add(el, { opacity: [0, 1], translateX: [0, x], translateY: [0, y], translateZ: [-200, z], scale: [0.3, 1.3], rotateY: [-60, 0], duration: 420, ease: "outBack(1.1)" }, 2330)
+        .add(el, { opacity: 0, translateZ: z + 700, duration: 220, ease: "inQuad" }, 2820);
     }
-    return r;
-  }
-  const mapas = {};
-  $$("[data-circuito]").forEach((el, i) => (mapas[i] = circuito(el)));
-  const mapaDe = (sel) => Object.values(mapas).find((m) => m.el.matches(sel));
+    tl.add(V, { scale: 1, rotateX: 0, duration: 250 }, 2800);
 
-  // ---------- La vuelta real (En vivo): [t, metro, km/h, gas, freno, marcha, rpm] ----------
-  const C = D.comparador, V = D.vivo;
-  const VT = V.map((f) => f[0]), FIN = VT[VT.length - 1];
-  const LARGO = V[V.length - 1][1];
-  const rpmMax = Math.max(...V.map((f) => f[6]));
-  const muestra = (t) => { const i = Math.min(V.length - 1, Math.max(0, VT.findIndex((x) => x >= t))); return V[i]; };
+    // 3 · Telemetría: gira a Historial › Comparador, se inclina y despega el delta; entra la tabla de microsectores
+    gira("vivo", "comp", 3000);
+    cap(3, 3100, 4600);
+    tl.add(V, { rotateX: [0, 22], rotateY: [0, -14], scale: [1, 0.84], duration: 400, ease: "inOutCubic" }, 3500)
+      .add('[data-pz="comp-tramos"]', { translateZ: [0, 320], duration: 400, ease: "outBack(1.3)" }, 3560)
+      .add('[data-pz="comp-delta"]', { translateZ: [0, 230], scale: [1, 1.06], duration: 400, ease: "outBack(1.3)" }, 3600)
+      .add('[data-pz="comp-vel"]', { translateZ: [0, 120], duration: 400, ease: "outBack(1.3)" }, 3640)
+      .add('[data-suelta="micro"]', { opacity: [0, 1], translateY: [vh * 0.9, vh * 0.16], translateZ: [100, 380], rotateX: [-35, 0], duration: 360, ease: "outCubic" }, 4000)
+      .add('[data-suelta="micro"]', { opacity: 0, translateZ: 900, duration: 200 }, 4380)
+      .add('[data-pz^="comp-"]', { translateZ: 0, scale: 1, duration: 220 }, 4380)
+      .add(V, { rotateX: 0, rotateY: 0, scale: 1, duration: 220 }, 4380);
 
-  // ---------- Portada: titular por letras, circuito que se dibuja y cifras que cuentan ----------
-  const partes = $$("[data-parte]").map((el) => splitText(el, { chars: { class: "ch" } }));
-  if (!quieto) {
-    animate(partes[0].chars, { y: ["110%", "0%"], opacity: [0, 1], duration: 900, delay: stagger(18), ease: "outExpo" });
-    partes.slice(1).forEach((p) => onScroll({ target: p.$target, enter: "bottom-=10% top", onEnter: () => animate(p.chars, { y: ["60%", "0%"], opacity: [0, 1], rotate: [8, 0], duration: 700, delay: stagger(22), ease: "outBack(1.4)" }) }));
-    partes.slice(1).forEach((p) => p.chars.forEach((c) => (c.style.opacity = 0)));
-  }
-  const portada = mapaDe(".nv-circuito");
-  if (portada) {
-    const [dib] = svg.createDrawable(portada.traza);
-    if (quieto) dib.setAttribute("draw", "0 1");
-    else animate(dib, { draw: ["0 0", "0 1"], duration: 2600, delay: 300, ease: "inOutQuart" });
-    let t0 = performance.now();
-    const corre = (ahora) => { const t = (((ahora - t0) / 1000) % FIN); portada.pon(interp(VT, V.map((f) => f[1]), t) / LARGO); if (!quieto) requestAnimationFrame(corre); };
-    requestAnimationFrame(corre);
-  }
-  function cuenta(el, fin, dec = 0, ms = 1600) {
-    const o = { v: 0 };
-    if (quieto) { el.textContent = fmt(fin, dec); return; }
-    animate(o, { v: fin, duration: ms, ease: "outExpo", onUpdate: () => (el.textContent = dec ? fmt(o.v, dec) : Math.round(o.v).toLocaleString("es")) });
-  }
-  $$("[data-cuenta]").forEach((el, i) => setTimeout(() => cuenta(el, +el.dataset.cuenta), quieto ? 0 : 900 + i * 120));
+    // 4 · Asistente IA: el panel entra por la derecha y se despega un poco
+    gira("comp", "general", 4600);
+    cap(4, 4700, 5400);
+    tl.add(V, { rotateY: [0, 16], duration: 300 }, 4950)
+      .add('[data-pz="ia"]', { translateX: ["110%", "0%"], opacity: [0, 1], duration: 300, ease: "outCubic" }, 5000)
+      .add('[data-pz="ia"]', { translateZ: [0, 160], duration: 220, ease: "outBack(1.4)" }, 5180)
+      .add(V, { rotateY: 0, duration: 200 }, 5390);
 
-  // ---------- Pantallas de la app ----------
-  const app = $("[data-app]"), escena = $(".nv-escena"), sel = $("[data-sel]"), tit = $("[data-app-tit]");
-  const PAG = {};
-  const COLOR = (n) => getComputedStyle(document.documentElement).getPropertyValue("--c-" + n).trim();
+    // 5 · Simulación: gira a Simulación y las gráficas del resultado salen en abanico
+    gira("general", "sim", 5600);
+    cap(5, 5700, 7200);
+    tl.add(V, { translateX: [0, -vw * 0.26], rotateY: [0, 30], scale: [1, 0.66], duration: 420, ease: "inOutCubic" }, 6050);
+    const SIM = [["sim-cab", -0.34, 300], ["sim-vel", -0.12, 260], ["sim-pedales", 0.14, 220], ["sim-ruedas", 0.36, 180]];
+    SIM.forEach(([n, fy, z], i) => tl.add(`[data-suelta="${n}"]`, {
+      opacity: [0, 1], translateX: [-(vw * 0.26), vw * 0.2], translateY: [0, vh * fy * 1.6],
+      translateZ: [0, z], rotateY: [30, -14], scale: [0.3, 0.8], duration: 420, ease: "outCubic" }, 6150 + i * 70));
+    tl.add('[data-suelta="sim-mapa"]', { opacity: [0, 1], translateX: [0, -(vw * 0.02)], translateY: [0, -(vh * 0.42)],
+      translateZ: [0, 420], rotate: [-200, 0], scale: [0.2, 1.25], duration: 500, ease: "outBack(1.2)" }, 6350)
+      .add('[data-suelta^="sim-"]', { opacity: 0, translateZ: -400, duration: 260, delay: stagger(30), ease: "inQuad" }, 6850)
+      .add(V, { translateX: 0, rotateY: 0, scale: 1, duration: 300 }, 6900);
 
-  // En vivo: la vuelta real reproducida a velocidad real
-  PAG.vivo = () => {
-    const kmh = $("[data-v-kmh]"), mar = $("[data-v-marcha]"), del = $("[data-v-delta]");
-    const gas = $("[data-v-gas]"), fre = $("[data-v-freno]"), rpm = $("[data-v-rpm]");
-    const mapa = mapaDe(".hv-mapa");
-    let raf, t0 = performance.now();
-    const paso = (ahora) => {
-      const t = ((ahora - t0) / 1000) % FIN, f = muestra(t);
-      kmh.textContent = Math.round(f[2]);
-      mar.textContent = f[5] > 0 ? f[5] : "N";
-      gas.style.width = f[3] + "%"; fre.style.width = f[4] + "%"; rpm.style.width = (f[6] / rpmMax) * 100 + "%";
-      const d = interp(C.dist, C.delta, f[1]);
-      del.textContent = conSigno(d); del.className = d < 0 ? "g" : "p";
-      mapa.pon(f[1] / LARGO);
-      raf = requestAnimationFrame(paso);
-    };
-    raf = requestAnimationFrame(paso);
-    // Radar: un coche te alcanza por la izquierda (barra roja), otro se queda detrás
-    const a = $("[data-radar-a]"), b = $("[data-radar-b]"), av = $("[data-radar-aviso]");
-    const tl = createTimeline({ loop: true })
-      .add(a, { top: ["110%", "38%"], left: ["50%", "28%"], duration: 1800, ease: "inOutSine" })
-      .add(av, { opacity: [0, 1], left: ["6%", "6%"], duration: 200 }, "-=300")
-      .add(a, { top: "-30%", duration: 1600, ease: "inSine" }, "+=900")
-      .add(av, { opacity: 0, duration: 200 }, "-=900")
-      .add(b, { top: ["-30%", "75%"], left: ["50%", "50%"], duration: 1400, ease: "outSine" }, 0)
-      .add(b, { top: "120%", duration: 1200, ease: "inSine" }, 2600);
-    return () => { cancelAnimationFrame(raf); tl.pause(); };
-  };
+    // 6 · Carrera y setup: la tarjeta de gasolina se despega y entra la calculadora de presiones
+    gira("sim", "clasif", 7250);
+    cap(6, 7350, 8400);
+    tl.add(V, { rotateX: [0, 14], rotateY: [0, 20], scale: [1, 0.88], duration: 350 }, 7650)
+      .add('[data-pz="clasif"]', { translateZ: [0, 260], scale: [1, 1.04], duration: 350, ease: "outBack(1.4)" }, 7700)
+      .add('[data-suelta="presiones"]', { opacity: [0, 1], translateX: [-(vw * 0.6), vw * 0.08], translateY: [vh * 0.7, vh * 0.12],
+        translateZ: [0, 360], rotateY: [-40, 20], rotateX: [0, 14], scale: [0.5, 0.7], duration: 420, ease: "outCubic" }, 7850)
+      .add('[data-suelta="presiones"]', { opacity: 0, translateZ: 900, duration: 200 }, 8250)
+      .add('[data-pz="clasif"]', { translateZ: 0, scale: 1, duration: 200 }, 8250)
+      .add(V, { rotateX: 0, rotateY: 0, scale: 1, duration: 200 }, 8250);
 
-  // Lienzo nítido
-  function lienzo(cv) {
-    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
-    const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return { c, w: r.width, h: r.height };
+    // 7 · Final: la ventana se encoge y aparecen todas las pantallas en un carrusel que gira con el scroll
+    const desvio = parseFloat(getComputedStyle($(".mundo")).left) || 0;
+    tl.add(".mundo", { translateX: [0, -desvio], duration: 350 }, 8450)
+      .add(V, { scale: [1, 0.3], opacity: [1, 0], translateZ: [0, -600], duration: 350, ease: "inCubic" }, 8450)
+      .add(anillo, { translateZ: [-R * 2.4, -R * 1.25], rotateX: [-14, -8], duration: 500, ease: "outCubic" }, 8500)
+      .add($$("img", anillo), { opacity: [0, 1], duration: 250, delay: stagger(18) }, 8550)
+      .add(anillo, { rotateY: [0, -300], duration: 1450, ease: "linear" }, 8550);
+    cap(7, 9300, 0);
   }
 
-  // Historial: velocidad de las dos vueltas y delta, que se dibujan de izquierda a derecha
-  PAG.historial = () => {
-    const vel = lienzo($("[data-h-vel]")), dl = lienzo($("[data-h-delta-c]"));
-    const X = C.dist, xMax = X[X.length - 1];
-    const vMax = Math.max(...C.vNueva, ...C.vAnterior) * 1.05, vMin = Math.min(...C.vNueva, ...C.vAnterior) * 0.9;
-    const dMax = Math.max(...C.delta.map(Math.abs)) * 1.1;
-    const linea = (L, ys, y, col, hasta) => {
-      const { c, w, h } = L; c.strokeStyle = col; c.lineWidth = 2; c.beginPath();
-      for (let i = 0; i < X.length && X[i] <= hasta; i++) { const px = (X[i] / xMax) * w, py = y(ys[i], h); i ? c.lineTo(px, py) : c.moveTo(px, py); }
-      c.stroke();
-    };
-    const o = { p: 0 };
-    const pinta = () => {
-      const hasta = o.p * xMax;
-      vel.c.clearRect(0, 0, vel.w, vel.h); dl.c.clearRect(0, 0, dl.w, dl.h);
-      const yv = (v, h) => h - ((v - vMin) / (vMax - vMin)) * h;
-      linea(vel, C.vAnterior, yv, "#8B9099", hasta);
-      linea(vel, C.vNueva, yv, "#FF9F43", hasta);
-      const { c, w, h } = dl, y0 = h / 2;
-      c.fillStyle = "#30343A"; c.fillRect(0, y0, w, 1);
-      for (let i = 1; i < X.length && X[i] <= hasta; i++) {
-        const x0 = (X[i - 1] / xMax) * w, x1 = (X[i] / xMax) * w, yy = y0 + (C.delta[i] / dMax) * (h / 2);
-        c.fillStyle = C.delta[i] < 0 ? "#2ECC71" : "#FF4B4B";
-        c.fillRect(x0, Math.min(y0, yy), x1 - x0 + 0.6, Math.abs(yy - y0));
-      }
-      $("[data-h-delta]").textContent = conSigno(interp(X, C.delta, Math.max(hasta, X[0]))) + " s";
-    };
-    const sect = $("[data-h-sect]");
-    sect.innerHTML = C.sectores.map((d, i) => `<div class="${d < 0 ? "g" : "p"}">Sector ${i + 1}<b>${conSigno(d)}</b></div>`).join("");
-    const an = animate(o, { p: [0, 1], duration: quieto ? 0 : 2400, ease: "inOutSine", onUpdate: pinta, onComplete: pinta });
-    const an2 = animate(sect.children, { y: [16, 0], opacity: [0, 1], delay: stagger(120, { start: 1600 }), duration: 500, ease: "outBack" });
-    return () => { an.pause(); an2.pause(); };
-  };
-
-  // X-Y: nube G lateral / G longitudinal de la vuelta real y la envolvente ajustada
-  PAG.xy = () => {
-    const L = lienzo($("[data-xy]")), M = D.banco.muestras, G = 1.5;
-    const { c, w, h } = L, cx = w / 2, cy = h / 2, k = Math.min(w, h) / 2 / G * 0.92;
-    // Envolvente: el mayor |G| combinado en 36 sectores de ángulo (lo que haría el ajuste «envolvente» de la app)
-    // Percentil 90 de |G| en cada sector y suavizado con sus vecinos, para que no lo marquen los picos sueltos
-    const cubos = Array.from({ length: 36 }, () => []);
-    M.forEach((f) => { const a = Math.atan2(f[7], f[6]); cubos[Math.floor(((a + Math.PI) / (2 * Math.PI)) * 36) % 36].push(Math.hypot(f[6], f[7])); });
-    const p90 = cubos.map((b) => (b.length ? b.sort((x, y) => x - y)[Math.floor(b.length * 0.9)] : 0));
-    const env = p90.map((_, i) => (p90[(i + 35) % 36] + 2 * p90[i] + p90[(i + 1) % 36]) / 4);
-    const o = { n: 0, e: 0 };
-    const pinta = () => {
-      c.clearRect(0, 0, w, h);
-      c.strokeStyle = "#30343A"; c.lineWidth = 1;
-      for (const g of [1, 2]) { c.beginPath(); c.arc(cx, cy, g * k, 0, 7); c.stroke(); }
-      c.beginPath(); c.moveTo(0, cy); c.lineTo(w, cy); c.moveTo(cx, 0); c.lineTo(cx, h); c.stroke();
-      c.fillStyle = "rgba(151,117,250,0.55)";
-      for (let i = 0; i < o.n; i++) { const f = M[i]; c.fillRect(cx + f[6] * k - 1, cy - f[7] * k - 1, 2.4, 2.4); }
-      if (o.e > 0) {
-        c.strokeStyle = "#F3F4F6"; c.lineWidth = 2; c.beginPath();
-        const n = Math.round(36 * o.e);
-        for (let i = 0; i <= n; i++) { const j = i % 36, a = ((j + 0.5) / 36) * 2 * Math.PI - Math.PI, r = env[j] * k; const px = cx + Math.cos(a) * r, py = cy - Math.sin(a) * r; i ? c.lineTo(px, py) : c.moveTo(px, py); }
-        c.stroke();
-      }
-    };
-    const tl = createTimeline({ onUpdate: pinta, onComplete: pinta })
-      .add(o, { n: M.length, duration: quieto ? 0 : 2000, ease: "outQuad", modifier: Math.round })
-      .add(o, { e: 1, duration: quieto ? 0 : 1200, ease: "inOutSine" });
-    return () => tl.pause();
-  };
-
-  // Simulación: Spa, la línea óptima se dibuja y el coche la recorre
-  PAG.simulacion = () => {
-    const m = mapaDe(".sm-mapa");
-    const [dib] = svg.createDrawable(m.traza);
-    const o = { f: 0 };
-    const an = animate(dib, { draw: ["0 0", "0 1"], duration: quieto ? 0 : 2200, ease: "inOutQuart" });
-    const coche = animate(o, { f: 1, duration: 9000, loop: true, ease: "linear", onUpdate: () => m.pon(o.f) });
-    $$("[data-cuenta-sim]").forEach((el, i) => cuenta(el, +el.dataset.cuentaSim, 1, 1800 + i * 500));
-    animate(".sm-modelos li", { x: [-12, 0], opacity: [0, 1], delay: stagger(90, { start: 400 }), duration: 450, ease: "outQuad" });
-    return () => { an.pause(); coche.pause(); };
-  };
-
-  // Carrera: tarjetas que cuentan, relevos que se apilan y gasolina que baja
-  PAG.carrera = () => {
-    $$("[data-cuenta-cr]").forEach((el) => cuenta(el, +el.dataset.cuentaCr, +(el.dataset.dec || 0), 1400));
-    const a = animate("[data-relevos] > div", { scaleX: [0, 1], opacity: [0, 1], delay: stagger(140, { start: 300 }), duration: 600, ease: "outExpo" });
-    const vu = animate("[data-cr-vueltas] i", { scaleY: [0, 1], delay: stagger(25, { start: 700 }), duration: 500, ease: "outBack" });
-    const g = animate("[data-cr-gas]", { scaleX: [1, 0.12], duration: 6000, loop: true, ease: "linear" });
-    return () => { a.pause(); vu.pause(); g.pause(); };
-  };
-
-  // Live Timing: la tabla se reordena, los coches dan vueltas al aro y los datos viajan al ingeniero
-  PAG.timing = () => {
-    const filas = $$("[data-lt] li"), ALTO = 46;
-    let orden = filas.slice();
-    const coloca = (ms) => orden.forEach((li, i) => { li.querySelector("b").textContent = i + 1; animate(li, { y: i * ALTO, duration: ms, ease: "outBack(1.2)" }); });
-    coloca(0);
-    const cambios = [[2, 1], [3, 2], [1, 2], [2, 3]];
-    let n = 0;
-    const iv = quieto ? 0 : setInterval(() => { const [i, j] = cambios[n++ % cambios.length]; [orden[i], orden[j]] = [orden[j], orden[i]]; coloca(700); }, 2200);
-    const aro = $("[data-aro]"), NS = "http://www.w3.org/2000/svg";
-    $$(".pto", aro).forEach((p) => p.remove());
-    const ptos = [0.02, 0.09, 0.15, 0.31, 0.6].map((a, i) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", 3.2); c.setAttribute("class", "pto" + (i === 2 ? " tu" : "")); aro.appendChild(c); return { c, a, v: 1 - i * 0.012 }; });
-    const o = { t: 0 };
-    const vueltas = animate(o, { t: 1, duration: 12000, loop: true, ease: "linear", onUpdate: () => ptos.forEach((p) => { const ang = (p.a - o.t * p.v) * 2 * Math.PI - Math.PI / 2; const r = 40; p.c.setAttribute("cx", 50 + r * Math.cos(-ang)); p.c.setAttribute("cy", 50 - r * Math.sin(-ang)); }) });
-    const paq = animate("[data-paq]", { left: ["0%", "100%"], opacity: [0, 1, 1, 0], duration: 1500, delay: stagger(500), loop: true, ease: "inOutSine" });
-    return () => { clearInterval(iv); vueltas.pause(); paq.pause(); };
-  };
-
-  // IA: la respuesta se escribe sola
-  PAG.ia = () => {
-    const p = $("[data-ia]"), txt = p.dataset.txt || (p.dataset.txt = p.textContent);
-    const o = { n: 0 };
-    const an = animate(o, { n: txt.length, duration: quieto ? 0 : txt.length * 22, delay: 400, ease: "linear", onUpdate: () => (p.textContent = txt.slice(0, Math.round(o.n))) });
-    const pdf = animate(".ia-pdf", { y: [30, 0], opacity: [0, 1], delay: quieto ? 0 : txt.length * 22 + 500, duration: 600, ease: "outBack" });
-    return () => { an.pause(); pdf.pause(); p.textContent = txt; };
-  };
-
-  // ---------- Cambio de pantalla al bajar ----------
-  let actual = null, para = null;
-  function ve(paso) {
-    const id = paso.dataset.pagina;
-    if (id === actual) return;
-    $$(".nv-paso").forEach((p) => p.classList.toggle("activo", p === paso));
-    const col = COLOR(paso.dataset.color);
-    escena.style.setProperty("--acento", col);
-    tit.textContent = $("h2", paso) ? paso.querySelector(".nv-eti").textContent.replace("Novedad · ", "") : id;
-    // El menú: «Historial» sirve también para X-Y
-    const m = id === "xy" ? "historial" : id;
-    const item = $(`[data-m="${m}"]`);
-    $$(".nv-app-menu a").forEach((a) => a.classList.toggle("on", a === item));
-    if (item) animate(sel, { y: item.offsetTop - 10, duration: quieto ? 0 : 500, ease: "outBack(1.3)" });
-    const viejo = $(".nv-pag.activa"), nuevo = $(`[data-p="${id}"]`);
-    if (para) para();
-    if (viejo && viejo !== nuevo) { viejo.classList.remove("activa"); animate(viejo, { opacity: 0, duration: 200 }); }
-    nuevo.classList.add("activa");
-    animate(nuevo, { opacity: [0, 1], y: [quieto ? 0 : 24, 0], scale: [quieto ? 1 : 0.98, 1], duration: 500, ease: "outExpo" });
-    actual = id;
-    para = PAG[id]();
+  // Puntos de la derecha y menú: en qué capítulo estás
+  const puntos = $$("[data-puntos] li");
+  function marcaPunto(t) {
+    const n = CAPITULOS.findIndex((c, i) => t >= c && t < (CAPITULOS[i + 1] ?? 1e9));
+    puntos.forEach((p, i) => p.classList.toggle("on", i === n));
   }
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && ve(e.target)), { rootMargin: "-45% 0px -45% 0px" });
-  $$(".nv-paso").forEach((p) => io.observe(p));
-  // La app entra desde abajo con un pequeño giro en 3D al llegar a la escena
-  if (!quieto) animate(app, { rotateX: [18, 0], y: [80, 0], scale: [0.9, 1], ease: "linear", autoplay: onScroll({ target: escena, enter: "bottom top", leave: "top+=30% top", sync: 0.4 }) });
+  $$("[data-ir]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    const t = CAPITULOS[+a.dataset.ir - 1] + 150;
+    const alto = recorrido.offsetHeight - innerHeight;
+    scrollTo({ top: recorrido.offsetTop + (t / 10000) * alto, behavior: "smooth" });
+  }));
 
-  // ---------- Bandas: entradas escalonadas ----------
-  const entra = (sel, props) => { const el = $(sel); if (!el || quieto) return; [...el.children].forEach((c) => (c.style.opacity = 0)); onScroll({ target: el, enter: "bottom-=15% top", onEnter: () => animate(el.children, props) }); };
-  entra("[data-rejilla]", { opacity: [0, 1], y: [40, 0], duration: 700, delay: stagger(70, { grid: [4, 2], from: "first" }), ease: "outExpo" });
-  entra("[data-sims]", { opacity: [0, 1], scale: [0.6, 1], duration: 700, delay: stagger(60, { from: "center" }), ease: "outBack(1.6)" });
+  construye();
+  let espera;
+  addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(construye, 250); });
+
+  // ---------- Bandas de después ----------
+  $$("[data-trocea]").forEach((el) => {
+    const { chars } = splitText(el, { chars: { class: "ch" } });
+    chars.forEach((c) => (c.style.opacity = 0));
+    onScroll({ target: el, enter: { target: "top", container: "bottom-=15%" }, onEnter: () => animate(chars, { opacity: [0, 1], translateY: ["60%", "0%"], rotate: [10, 0], duration: 700, delay: stagger(24), ease: "outBack(1.4)" }) });
+  });
+  const sims = $("[data-sims]");
+  [...sims.children].forEach((c) => (c.style.opacity = 0));
+  onScroll({ target: sims, enter: { target: "top", container: "bottom-=10%" }, onEnter: () => animate(sims.children, { opacity: [0, 1], scale: [0.6, 1], duration: 700, delay: stagger(60, { from: "center" }), ease: "outBack(1.6)" }) });
 })();
