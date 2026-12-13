@@ -3,670 +3,200 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Brum · Sim Racing Academy</title>
-<meta name="description" content="Brum es una academia de sim racing en tu PC. Beta gratuita para Windows: ya puedes entrenar y analizar tu telemetría mientras seguimos construyéndola.">
+<title>Brum · Ingeniería de pista para tu simulador</title>
+<meta name="description" content="Brum graba tu telemetría, la compara metro a metro, simula la vuelta y prepara la carrera. Gratis para Windows.">
 <meta name="theme-color" content="#0B0B0B">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Brum · ¿Solo te salen trompos? Empieza por aquí.">
-<meta property="og:description" content="Academia de sim racing en tu PC. Beta gratuita y ya usable: ejercicios, medallas y telemetría. Seguimos construyéndola.">
-<meta property="og:url" content="https://aangeelr.github.io/brum/">
-<meta property="og:image" content="https://aangeelr.github.io/brum/assets/img/redes.jpg">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/archivo-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/brum.css?v=20261023d">
+<link rel="stylesheet" href="css/nueva.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<header class="barra" data-barra>
-  <div class="barra-progreso" aria-hidden="true"><span data-progreso></span></div>
-  <div class="barra-in">
-    <a class="marca" href="#inicio" aria-label="Brum, inicio">
-      <img src="assets/img/logo-mitad.png" width="676" height="166" alt="Brum · Sim Racing Academy">
-    </a>
-    <nav class="menu" aria-label="Secciones">
-      <a href="#ejercicios">Ejercicios</a>
-      <a href="#niveles">Niveles</a>
-      <a href="#telemetria">Telemetría</a>
-      <a href="#obras">En desarrollo</a>
-      <a href="#preguntas">Preguntas</a>
-    </nav>
-    <p class="metro" data-ui data-metro title="Tu scroll es una vuelta a Oulton Park con los datos reales del Comparador">
-      <span class="metro-pista">Oulton Park</span>
-      <span class="metro-m" data-metro-m>0 m</span>
-      <span class="metro-d" data-metro-d>±0.000</span>
-    </p>
-    <button class="pausa" type="button" data-pausa aria-pressed="false" aria-label="Pausar animaciones" title="Pausar animaciones">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8 5v14M16 5v14" /><path class="i-sigue" d="M7 5l12 7-12 7z" /></svg>
-    </button>
-    <a class="boton boton-barra" href="https://github.com/aangeelr/brum/releases/latest/download/Brum-instalador.exe">Descargar</a>
-  </div>
+<header class="b-barra">
+  <a class="b-marca" href="#arriba"><img src="assets/img/logo-mitad.png" width="676" height="166" alt="Brum"></a>
+  <nav class="b-menu" aria-label="Capítulos" data-menu>
+    <a href="#" data-ir="1">En vivo</a>
+    <a href="#" data-ir="3">Telemetría</a>
+    <a href="#" data-ir="6">Simulación</a>
+    <a href="#" data-ir="8">Carrera</a>
+    <a href="#ia">IA</a>
+    <a href="#academia">Academia</a>
+    <a href="#feedback">Feedback</a>
+  </nav>
+  <a class="b-boton b-boton-s" href="https://github.com/aangeelr/brum/releases/latest/download/Brum-instalador.exe">Descargar</a>
 </header>
 
-<main id="contenido">
+<main id="arriba">
 
-<!-- ===================== INICIO ===================== -->
-<section class="inicio" id="inicio">
-  <div class="inicio-texto">
-    <h1 class="titular">
-      <span class="linea"><span>¿Solo te salen trompos?</span></span>
-      <span class="linea"><span>Empieza por aquí.</span></span>
+<!-- Todo pasa dentro de este tramo: al bajar, la ventana de Brum gira, se desmonta, cambia de pantalla y se vuelve a montar. -->
+<section class="recorrido" data-recorrido aria-label="Brum por dentro">
+  <div class="escenario">
+
+    <h1 class="portada" data-portada>
+      <span class="p-l1">Tu ingeniero</span>
+      <span class="p-l2">de pista.</span>
+      <small>Telemetría, simulación y estrategia para sim racing. Gratis para Windows.</small>
     </h1>
-    <div class="inicio-abajo">
-      <p class="entrada">Brum es una academia de sim racing en tu PC: ejercicios cortos que te dicen qué hacer en pista, te corrigen con tu telemetría y te dan Bronce, Plata u Oro.</p>
-      <p class="inicio-beta"><strong>Es una beta. Ya puedes usarla.</strong> Entrena y analiza tus tandas desde hoy; seguimos construyéndola, así que encontrarás fallos y funciones por terminar.</p>
-      <div class="accion">
-        <a class="boton" href="https://github.com/aangeelr/brum/releases/latest/download/Brum-instalador.exe">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" /></svg>
-          Descargar gratis para Windows
-        </a>
-        <p class="nota">Beta 0.9.3 · 172 MB · <a href="#obras">En construcción. Tu opinión cuenta.</a></p>
-      </div>
+
+    <div class="caps">
+      <article class="cap" data-cap="vivo"><p class="eti">01 · En vivo</p><h2>Mientras corres, Brum mira.</h2><p>Delta contra tu mejor vuelta, pedales, volante, marchas, sectores y gasolina. Cada pieza, en directo.</p><p class="nota">Vuelta real grabada: iRacing · Road America · Porsche 963 GTP</p></article>
+      <article class="cap" data-cap="hud"><p class="eti">02 · HUD</p><h2>Y encima del juego.</h2><p>Delta, círculo de G y gasolina flotando sobre el simulador. Tú eliges qué piezas y dónde.</p></article>
+      <article class="cap" data-cap="comp"><p class="eti">03 · Telemetría</p><h2>Metro a metro.</h2><p>Tres vueltas una encima de otra. Arriba, el <strong>delta</strong>: si la línea sube, esa vuelta pierde tiempo ahí; si baja, lo gana. Debajo, tramo a tramo, quién gana cada curva.</p><p class="nota">Vueltas 6, 3 y 2 de la misma tanda, sin retocar</p></article>
+      <article class="cap" data-cap="canales"><p class="eti">04 · Todos los canales</p><h2>Y todo lo que hay debajo.</h2><p>Temperatura de cada neumático por zonas, recorridos e histogramas de amortiguador, aceleraciones, gráficos X-Y, canales matemáticos que creas tú, fiabilidad y ayudas. En pestañas o en una mesa libre de paneles.</p><p class="nota">La vuelta 6 de la tanda, canal a canal</p></article>
+      <article class="cap" data-cap="ia"><p class="eti">05 · Asistente IA</p><h2>Un ingeniero que lo lee todo.</h2><p>Está conectada a toda la app: lee tus tandas ya calculadas, propone cambios de setup, prueba ajustes en el simulador y te abre la comparación que importa. Tú decides con un clic.</p><p class="nota">Más abajo, todo lo que puede hacer</p></article>
+      <article class="cap" data-cap="sim"><p class="eti">06 · Simulación</p><h2>La vuelta perfecta, calculada.</h2><p>Coche de 4 ruedas, neumáticos con carga, motor por marchas y pedales de piloto real. El control óptimo busca solo la trazada más rápida.</p><p class="nota">Spa con el coche de ejemplo: 2:17.621 con línea óptima, 2:19.165 por el eje de la pista</p></article>
+      <article class="cap" data-cap="rig"><p class="eti">07 · Sevenpost Rig</p><h2>Tu coche en un banco de siete postes.</h2><p>Cuatro platos y tres actuadores aerodinámicos mueven el coche como si rodara por la pista: aquí, el perfil de Road America sacado de los recorridos de suspensión de una vuelta real. Se ve cuánto trabaja cada rueda, si alguna pierde el contacto y si el fondo toca.</p><p class="nota">Perfil reconstruido de la vuelta 6 (iRacing, Porsche 963) a 150 km/h</p></article>
+      <article class="cap" data-cap="carrera"><p class="eti">08 · Carrera y setup</p><h2>Sal con el plan hecho.</h2><p>Cuánta gasolina cargar, cuándo salir en clasificación, vueltas de calentamiento y presiones en frío rueda a rueda.</p><p class="nota">Calculado con la tanda real de Road America</p></article>
+      <article class="cap cap-fin" data-cap="fin"><p class="eti">Y mucho más</p><h2>Todo esto, <span class="gratis">GRATIS</span>.</h2><a class="b-boton" href="https://github.com/aangeelr/brum/releases/latest/download/Brum-instalador.exe">Descargar Brum 0.9.3</a></article>
     </div>
-  </div>
 
-  <figure class="inicio-ej inicio-hud">
-    <div class="hud-escena" data-tilt>
-      <img class="hud-fondo" src="assets/capturas/envivo-1600.webp" width="1600" height="814" alt="" aria-hidden="true" fetchpriority="high">
-      <div class="hud" data-ui data-hud role="img" aria-label="Reproducción de una vuelta real en Oulton Park: el delta, los sectores, los pedales y la velocidad cambian como en la pantalla En vivo de Brum.">
-        <div class="hud-cab" aria-hidden="true">
-          <span class="hud-titulo">En vivo</span>
-          <span class="hud-grab"><i></i>Assetto Corsa EVO · Oulton Park · MX-5 ND Cup</span>
+    <div class="mundo">
+      <!-- La ventana de Brum: cada «cara» es una pantalla real de la app -->
+      <div class="ventana" data-ventana>
+        <div class="cara activa" data-cara="vivo">
+          <video src="assets/app/vivo.mp4" poster="assets/app/vivo.webp" muted loop playsinline preload="auto" data-video></video>
+          <div class="piezas-vivo" data-piezas-vivo></div>
         </div>
-        <div class="hud-delta" aria-hidden="true">
-          <div class="hud-delta-cab"><b>Delta</b> vs vuelta anterior 1:15.777 <span class="hud-delta-n" data-hud-delta>±0.000</span></div>
-          <div class="hud-barra"><span class="hud-barra-0"></span><span class="hud-barra-f" data-hud-barra></span></div>
-          <div class="hud-escala"><span>+1.5</span><span>+1</span><span>+0.5</span><span>0</span><span>−0.5</span><span>−1</span><span>−1.5</span></div>
+        <div class="cara" data-cara="comp">
+          <img src="assets/app/comp3.webp" alt="" loading="lazy">
+          <img class="pz" data-pz="comp-tramos" src="assets/app/comp3-tramos.webp" alt="" style="--x:219;--y:381;--w:1681;--h:32">
+          <img class="pz" data-pz="comp-delta" src="assets/app/comp3-delta.webp" alt="" style="--x:188;--y:470;--w:1718;--h:128">
+          <img class="pz" data-pz="comp-vel" src="assets/app/comp3-vel.webp" alt="" style="--x:188;--y:600;--w:1718;--h:305">
         </div>
-        <div class="hud-cuerpo" aria-hidden="true">
-          <div class="hud-izq">
-            <div class="hud-fila">
-              <div class="hud-caja hud-vuelta"><small>Vuelta</small><b>2</b></div>
-              <div class="hud-caja hud-tiempo"><small>Tiempo vuelta</small><b data-hud-tiempo>0:00.000</b></div>
-            </div>
-            <div class="hud-sectores">
-              <div class="hud-sec" data-sec="0"><small>S1 <i data-ref></i></small><b data-d>—</b><em data-t></em><span class="hud-sec-p"><span data-p></span></span></div>
-              <div class="hud-sec" data-sec="1"><small>S2 <i data-ref></i></small><b data-d>—</b><em data-t></em><span class="hud-sec-p"><span data-p></span></span></div>
-              <div class="hud-sec" data-sec="2"><small>S3 <i data-ref></i></small><b data-d>—</b><em data-t></em><span class="hud-sec-p"><span data-p></span></span></div>
-              <div class="hud-sec hud-total" data-total><small>Total</small><b data-d>—</b><em data-t></em></div>
-            </div>
-            <div class="hud-fila hud-ult">
-              <div class="hud-caja" data-ultima><small>Última</small><b data-v>—</b></div>
-              <div class="hud-caja"><small>Anterior</small><b>1:15.777</b></div>
-              <div class="hud-caja" data-mejor><small>Mejor</small><b data-v>1:15.777</b></div>
-            </div>
-          </div>
-          <div class="hud-der">
-            <div class="hud-graf"><small>Pedales</small><canvas data-hud-pedales width="420" height="150"></canvas></div>
-            <div class="hud-graf"><small>Velocidad · km/h <b data-hud-kmh>0</b></small><canvas data-hud-vel width="420" height="150"></canvas></div>
-          </div>
+        <div class="cara" data-cara="neum">
+          <img src="assets/app/neum.webp" alt="" loading="lazy">
+          <img class="pz" data-pz="neum" src="assets/app/neum-ruedas.webp" alt="" style="--x:166;--y:412;--w:1787;--h:375">
         </div>
-        <div class="hud-pie" aria-hidden="true">
-          <span>Distancia <b data-hud-dist>0</b> m</span>
-          <span>Marcha <b data-hud-marcha>3</b></span>
-          <span>RPM <b data-hud-rpm>0</b></span>
+        <div class="cara" data-cara="susp">
+          <img src="assets/app/susp4.webp" alt="" loading="lazy">
+          <img class="pz" data-pz="susp" src="assets/app/susp-hist.webp" alt="" style="--x:94;--y:631;--w:1859;--h:419">
         </div>
-        <div class="hud-meta" data-hud-meta aria-hidden="true"><span>Nueva mejor vuelta</span><b>1:14.847</b><em>−0.926</em></div>
+        <div class="cara" data-cara="xy"><img src="assets/app/xy.webp" alt="" loading="lazy"></div>
+        <div class="cara" data-cara="rig"><video src="assets/app/rig.mp4" poster="assets/app/rig.webp" muted loop playsinline preload="metadata"></video></div>
+        <div class="cara" data-cara="general">
+          <img src="assets/app/general.webp" alt="" loading="lazy">
+          <img class="pz pz-ia" data-pz="ia" src="assets/app/ia2-panel.webp" alt="" style="--x:1455;--y:0;--w:545;--h:1055">
+        </div>
+        <div class="cara" data-cara="sim"><img src="assets/app/sim.webp" alt="" loading="lazy"></div>
+        <div class="cara" data-cara="clasif">
+          <img src="assets/app/clasif.webp" alt="" loading="lazy">
+          <img class="pz" data-pz="clasif" src="assets/app/clasif-tarjeta.webp" alt="" style="--x:104;--y:206;--w:1802;--h:182">
+        </div>
       </div>
+
+      <!-- Piezas sueltas que salen de la ventana -->
+      <img class="suelta hud" data-hud="delta" src="assets/app/hud-delta.webp" alt="HUD: delta">
+      <img class="suelta hud" data-hud="gg" src="assets/app/hud-gg.webp" alt="HUD: círculo de G">
+      <img class="suelta hud" data-hud="gasolina" src="assets/app/hud-gasolina.webp" alt="HUD: gasolina">
+      <p class="etiq" data-etiq="tramos">Cada curva, quién la gana</p>
+      <p class="etiq" data-etiq="delta">Delta: segundos ganados o perdidos en cada metro</p>
+      <p class="etiq" data-etiq="vel">Velocidad y volante de las tres vueltas</p>
+      <p class="etiq" data-etiq="neum">Temperatura por zonas: interior, centro y exterior de cada rueda</p>
+      <p class="etiq" data-etiq="susp">Histograma de velocidad de amortiguador, rueda a rueda</p>
+      <p class="etiq" data-etiq="xy">Gráficos X-Y: cualquier canal contra otro, con ajuste de curva</p>
+      <img class="suelta tarjeta" data-suelta="micro" src="assets/app/micro-tabla.webp" alt="Microsectores">
+      <img class="suelta tarjeta" data-suelta="sim-cab" src="assets/app/sim-cab.webp" alt="">
+      <img class="suelta tarjeta" data-suelta="sim-vel" src="assets/app/sim-vel.webp" alt="Velocidad simulada">
+      <img class="suelta tarjeta" data-suelta="sim-pedales" src="assets/app/sim-pedales.webp" alt="Pedales simulados">
+      <img class="suelta tarjeta" data-suelta="sim-ruedas" src="assets/app/sim-ruedas.webp" alt="Carga por rueda">
+      <img class="suelta tarjeta" data-suelta="sim-mapa" src="assets/app/sim-mapa.webp" alt="Spa">
+      <img class="suelta tarjeta" data-suelta="presiones" src="assets/app/presiones.webp" alt="Calculadora de presiones">
+
+      <!-- El final: todas las pantallas en un carrusel -->
+      <div class="anillo" data-anillo></div>
     </div>
-    <figcaption>Una vuelta real en Oulton Park con el MX-5 ND Cup contra la anterior, reproducida a triple velocidad.</figcaption>
-  </figure>
-</section>
 
-<!-- ===================== MARQUESINA ===================== -->
-<div class="marquesina" aria-hidden="true">
-  <div class="mq mq-mal"><div class="mq-pista">
-    <span>Te pasas de frenada</span><span>Pisas hierba</span><span>Bloqueas las ruedas</span><span>Das bandazos</span><span>Mezclas gas y freno</span><span>Sales fatal desde parado</span><span>Una buena y tres malas</span><span>Vuelta inválida</span>
-    <span>Te pasas de frenada</span><span>Pisas hierba</span><span>Bloqueas las ruedas</span><span>Das bandazos</span><span>Mezclas gas y freno</span><span>Sales fatal desde parado</span><span>Una buena y tres malas</span><span>Vuelta inválida</span>
-  </div></div>
-  <div class="mq mq-bien"><div class="mq-pista">
-    <span>Brake Marker</span><span>Track Limits</span><span>Zero Lock</span><span>Smooth Hands</span><span>Zero Overlap</span><span>Standing Start</span><span>Late Braker</span><span>The Window</span><span>Entry vs Exit</span><span>The Corner</span><span>Unknown Grip</span><span>No Assists</span><span>Five Perfect</span><span>The Metronome</span>
-    <span>Brake Marker</span><span>Track Limits</span><span>Zero Lock</span><span>Smooth Hands</span><span>Zero Overlap</span><span>Standing Start</span><span>Late Braker</span><span>The Window</span><span>Entry vs Exit</span><span>The Corner</span><span>Unknown Grip</span><span>No Assists</span><span>Five Perfect</span><span>The Metronome</span>
-  </div></div>
-</div>
-
-<!-- ===================== QUÉ TE PASA ===================== -->
-<section class="prob" id="ejercicios" data-prob aria-labelledby="prob-t">
-  <div class="prob-texto" data-revela>
-    <h2 id="prob-t">¿Qué te pasa en pista?</h2>
-    <p>Elige lo que más te frustra y mira el ejercicio que lo trabaja. Todos te explican qué hacer antes de salir.</p>
-  </div>
-  <div class="prob-lista" role="group" aria-label="Problemas en pista">
-    <button type="button" class="prob-b" data-p="0">Sales fatal desde parado</button>
-    <button type="button" class="prob-b" data-p="1">Cada vez frenas en un sitio</button>
-    <button type="button" class="prob-b" data-p="2">Das bandazos con el volante</button>
-    <button type="button" class="prob-b" data-p="3">Se te bloquean las ruedas</button>
-    <button type="button" class="prob-b" data-p="4">Te sales de pista</button>
-    <button type="button" class="prob-b" data-p="5" aria-pressed="true">Pisas gas y freno a la vez</button>
-    <button type="button" class="prob-b" data-p="6">Frenas demasiado pronto</button>
-    <button type="button" class="prob-b" data-p="7">No sabes si cuidar la entrada o la salida</button>
-    <button type="button" class="prob-b" data-p="8">Una vuelta buena y tres malas</button>
-    <button type="button" class="prob-b" data-p="9">Te pones nervioso cuando importa</button>
-  </div>
-  <article class="ficha-ej" data-ui data-ficha aria-live="polite">
-    <p class="fe-cab"><span class="nivel" data-f-nivel>Fundamentos</span><span data-f-abre>Abierto desde el principio</span></p>
-    <h3 data-f-nombre>Zero Overlap</h3>
-    <dl>
-      <div><dt>Objetivo</dt><dd data-f-obj>5 vueltas válidas sin pisar freno y acelerador a la vez.</dd></div>
-      <div><dt>Entrena</dt><dd data-f-ent>Soltar el acelerador del todo antes de frenar.</dd></div>
-      <div><dt>Vueltas</dt><dd data-f-v>5</dd></div>
-    </dl>
-    <p class="fe-pie">En la app: Ejercicios → <b data-f-nombre2>Zero Overlap</b> → Conducirlo ahora.</p>
-  </article>
-</section>
-
-<!-- ===================== UN INTENTO ===================== -->
-<section class="intento" aria-labelledby="intento-t">
-  <div class="intento-texto" data-revela>
-    <h2 id="intento-t">Así se gana una medalla.</h2>
-    <p>Cada ejercicio te dice qué hacer y cuántos fallos se permiten para el Bronce, la Plata o el Oro. Lo intentas, Brum mira tu telemetría vuelta a vuelta y te dice dónde fallaste. Y repites.</p>
-  </div>
-  <figure class="intento-fig">
-    <div class="ej-escena">
-      <img class="ej-fondo" src="assets/capturas/ejercicio-ficha-1600.webp" width="1600" height="814" alt="" aria-hidden="true" loading="lazy">
-      <div class="ej" data-ui data-ej role="img" aria-label="Ejemplo de tres intentos del ejercicio Track Limits: sin medalla, Plata y Oro, según las vueltas invalidadas.">
-        <div class="ej-cab" aria-hidden="true">
-          <span class="nivel nivel-1">Fundamentos</span>
-          <b>Track Limits</b><span class="ej-vueltas">8 vueltas</span>
-        </div>
-        <p class="ej-obj" aria-hidden="true"><b>Objetivo:</b> 8 vueltas seguidas sin que ninguna se invalide por salida de pista.</p>
-        <div class="ej-medallas" aria-hidden="true">
-          <div class="med med-oro" data-med="3"><i>★★★</i><b>Oro</b><span>ninguna fuera</span></div>
-          <div class="med med-plata" data-med="2"><i>★★</i><b>Plata</b><span>1 fuera</span></div>
-          <div class="med med-bronce" data-med="1"><i>★</i><b>Bronce</b><span>2 fuera</span></div>
-        </div>
-        <div class="ej-intento" aria-hidden="true">
-          <div class="ej-intento-cab"><b data-ej-n>Intento 1</b><span>Invalidadas <b data-ej-inv>0</b></span></div>
-          <ol class="ej-chips" data-ej-chips>
-            <li>V1</li><li>V2</li><li>V3</li><li>V4</li><li>V5</li><li>V6</li><li>V7</li><li>V8</li>
-          </ol>
-        </div>
-        <p class="ej-res" data-ej-res aria-hidden="true">Conduciendo…</p>
-      </div>
-    </div>
-    <figcaption>Intentos de ejemplo con las reglas reales de Track Limits, uno de los ejercicios de Fundamentos.</figcaption>
-  </figure>
-</section>
-
-<!-- ===================== NIVELES ===================== -->
-<section class="niveles" id="niveles" data-niveles aria-labelledby="niv-t">
-  <div class="niveles-cab" data-revela>
-    <h2 id="niv-t">Del primer día a la maestría.</h2>
-    <p>18 ejercicios en cuatro niveles. Fundamentos está abierto desde el principio; los demás se abren con la XP que ganas entrenando.</p>
-  </div>
-  <div class="niv-pila">
-    <article class="niv niv-1" data-niv>
-      <p class="niv-abre">Abierto desde el principio</p>
-      <h3>Fundamentos</h3>
-      <p class="niv-de">Lo básico: salir, frenar donde toca, ser suave, no pisar fuera y no mezclar gas y freno.</p>
-      <ul><li>Standing Start</li><li>Brake Marker</li><li>Smooth Hands</li><li>Zero Lock</li><li>Track Limits</li><li>Zero Overlap</li></ul>
-    </article>
-    <article class="niv niv-2" data-niv>
-      <p class="niv-abre">Se abre con 800 XP</p>
-      <h3>Técnica</h3>
-      <p class="niv-de">La curva por partes: frenar más tarde, el vértice y elegir entre entrada y salida.</p>
-      <ul><li>Late Braker</li><li>The Window</li><li>Entry vs Exit</li><li>The Corner</li></ul>
-    </article>
-    <article class="niv niv-3" data-niv>
-      <p class="niv-abre">Se abre con 2000 XP</p>
-      <h3>Avanzado</h3>
-      <p class="niv-de">Sin red: un grip que no conoces, una apuesta y sin asistencias.</p>
-      <ul><li>Unknown Grip</li><li>Double or Nothing</li><li>No Assists</li></ul>
-    </article>
-    <article class="niv niv-4" data-niv>
-      <p class="niv-abre">Se abre con 4000 XP</p>
-      <h3>Maestría</h3>
-      <p class="niv-de">Consistencia de verdad: tandas largas clavadas al mismo ritmo y el examen final.</p>
-      <ul><li>Five Perfect</li><li>No Hero Lap</li><li>The Metronome</li><li>One Hour Driver</li><li>Driver Assessment</li></ul>
-    </article>
+    <ol class="puntos" data-puntos aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+    <p class="baja" data-baja>Baja con la rueda del ratón</p>
   </div>
 </section>
 
-<!-- ===================== CÓMO ===================== -->
-<section class="como" id="como" data-etapas data-etapa="1" aria-labelledby="como-t">
-  <h2 class="vh" id="como-t">Cómo funciona un ejercicio</h2>
-  <div class="como-campo como-texto">
-    <div class="etapa-t" data-et="0"><h3>Lee la ficha.</h3><p>Qué hacer en el simulador, paso a paso, y qué pide el Oro, la Plata y el Bronce. Antes de salir, no después.</p></div>
-    <div class="etapa-t" data-et="1"><h3>Conduce.</h3><p>Con «Conducirlo ahora», Brum graba y empieza a contar las vueltas cuando le dices que estás en posición. O, con «Usar vueltas que ya tengo», puntúa vueltas que ya grabaste.</p></div>
-    <div class="etapa-t" data-et="2"><h3>Brum te corrige.</h3><p>Lee tu telemetría y te dice qué ha fallado y en qué vuelta: aquí, cuántas veces pisaste gas y freno a la vez.</p></div>
-    <div class="etapa-t" data-et="3"><h3>Medalla, y a por otra.</h3><p>Cada ejercicio da XP, dinero de la app y puntos de licencia. Con la XP se abren los niveles siguientes.</p></div>
+<section class="ia" id="ia" aria-labelledby="ia-t">
+  <div class="ia-cab">
+    <p class="eti">Asistente IA</p>
+    <h2 id="ia-t" data-trocea>Conectada a todo Brum.</h2>
+    <p>No es un chat suelto. Brum hace las cuentas de cada vuelta y se las pasa a la IA ya masticadas: tramo a tramo, dónde pierdes y qué hiciste distinto en la vuelta que mejor pasó por ahí. Por eso sus consejos van con el dato que los sostiene. Y mira cada metro de cada vuelta con la misma atención, algo que nadie puede hacer a mano.</p>
   </div>
-  <div class="como-campo como-media">
-    <div class="etapa-m" data-et="0" data-ui><img src="assets/capturas/ejercicio-ficha-1600.webp" srcset="assets/capturas/ejercicio-ficha-800.webp 800w, assets/capturas/ejercicio-ficha-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 50vw" width="1600" height="814" loading="lazy" alt="Ficha de Track Limits en Brum: objetivo, cómo se hace en el simulador y medallas"></div>
-    <div class="etapa-m" data-et="1" data-ui>
-      <video data-video muted loop playsinline preload="none" poster="assets/video/envivo-poster.webp" width="1280" height="652" aria-label="Grabación de la pantalla En vivo de Brum durante una tanda">
-        <source src="assets/video/envivo.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="etapa-m" data-et="2" data-ui><img src="assets/capturas/ejercicio-evaluacion-1600.webp" srcset="assets/capturas/ejercicio-evaluacion-800.webp 800w, assets/capturas/ejercicio-evaluacion-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 50vw" width="1600" height="814" loading="lazy" alt="Corrección de Zero Overlap: solapes de freno y acelerador vuelta a vuelta, con un gráfico por vuelta"></div>
-    <div class="etapa-m" data-et="3" data-ui><img src="assets/capturas/licencia-1600.webp" srcset="assets/capturas/licencia-800.webp 800w, assets/capturas/licencia-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 50vw" width="1600" height="814" loading="lazy" alt="Licencia D, Driver Rating y medallas en el Perfil de Brum"></div>
-  </div>
-  <div class="como-control">
-    <label class="rango rango-etapas">
-      <span class="vh">Paso</span>
-      <input type="range" min="0" max="3" step="1" value="1" data-etapas-rango aria-valuetext="Conduce">
-    </label>
-    <div class="etapas-nombres">
-      <button type="button" data-ir="0">Ficha</button>
-      <button type="button" data-ir="1">Conduce</button>
-      <button type="button" data-ir="2">Corrige</button>
-      <button type="button" data-ir="3">Medalla</button>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== PROGRESIÓN ===================== -->
-<section class="prog" id="progresion" aria-labelledby="prog-t">
-  <div class="prog-cab" data-revela>
-    <h2 id="prog-t">Engancha. Y de eso se trata.</h2>
-    <p>Aprender a pilotar frustra, y mucho. Por eso Brum es un juego: licencia, medallas, rachas y una Tienda donde gastar lo que ganas, para que el camino se haga más llevadero.</p>
-  </div>
-
-  <div class="lic" data-ui data-lic data-revela>
-    <p class="lic-cab"><b>Licencia</b><span>De Rookie a A</span></p>
-    <ol class="lic-esc">
-      <li class="l-rookie"><b>Rookie</b><span>0 LP</span></li>
-      <li class="l-d"><b>D</b><span>150 LP</span></li>
-      <li class="l-c"><b>C</b><span>450 LP</span></li>
-      <li class="l-b"><b>B</b><span>900 LP</span></li>
-      <li class="l-a"><b>A</b><span>1500 LP</span></li>
-    </ol>
-    <div class="lic-barra"><span data-lic-fill></span></div>
-    <p class="lic-pie">Los ejercicios suman puntos de licencia. Quedarte sin estrellas resta.</p>
-  </div>
-
-  <div class="racha" data-ui data-racha data-revela>
-    <p class="lic-cab"><b>Racha</b><span>Días seguidos abriendo Brum</span></p>
-    <div class="racha-cuerpo">
-      <div>
-        <ol class="racha-dias">
-      <li style="--e:10;--p:50;--i:0"><span class="rb"><i class="rp"></i><i class="re"></i></span><b>60 $</b><small>Día 1</small></li>
-      <li style="--e:15;--p:55;--i:1"><span class="rb"><i class="rp"></i><i class="re"></i></span><b>70 $</b><small>Día 2</small></li>
-      <li style="--e:20;--p:60;--i:2"><span class="rb"><i class="rp"></i><i class="re"></i></span><b>80 $</b><small>Día 3</small></li>
-      <li style="--e:25;--p:65;--i:3"><span class="rb"><i class="rp"></i><i class="re"></i></span><b>90 $</b><small>Día 4</small></li>
-      <li style="--e:30;--p:70;--i:4"><span class="rb"><i class="rp"></i><i class="re"></i></span><b>100 $</b><small>Día 5+</small></li>
-        </ol>
-        <p class="racha-ley"><span><i class="re"></i>Entrar: de 10 a 30 $</span><span><i class="rp"></i>Salir a pista: de 50 a 70 $ más</span></p>
-      </div>
-      <div class="racha-lado">
-        <p class="racha-txt">Cada día seguido paga 5 $ más que el anterior, hasta el quinto: 100 $ al día si sales a pista.</p>
-        <p class="racha-hitos-t">Hitos</p>
-        <ol class="racha-hitos"><li>3</li><li>7</li><li>14</li><li>30</li><li>60</li><li>100</li><li>200</li><li>365</li></ol>
-        <p class="lic-pie">Un día sin entrar la rompe, salvo con Streak Protection (300 $ en la Tienda). Y hay dos rachas más: Clean Streak, intentos limpios seguidos, y Gold Streak, las dos a la vez.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="medallas" data-ui data-revela>
-    <p class="med-cab"><b>Medallas</b><span>Se ganan en pista</span></p>
-    <ul>
-      <li><b>First Blood</b><span>Primer ejercicio completado.</span></li>
-      <li><b>Clean Lap</b><span>Vuelta sin errores: sin correcciones ni bloqueos.</span></li>
-      <li><b>Zero Lock</b><span>10 vueltas sin bloqueo de rueda.</span></li>
-      <li><b>Late Braker</b><span>Frenada dentro del 1 % del objetivo.</span></li>
-      <li><b>Metronome</b><span>20 vueltas con desviación estándar por debajo de 0,3 s.</span></li>
-      <li><b>Perfect Lap</b><span>Vuelta perfecta: Oro, sin correcciones ni bloqueos.</span></li>
-      <li><b>Gold Standard</b><span>Oro en todos los ejercicios de la Academia.</span></li>
+  <div class="ia-cuerpo">
+    <img class="ia-img" src="assets/app/ia2.webp" loading="lazy" alt="Historial con el panel del Asistente IA abierto">
+    <ul class="ia-lista" data-ia-lista>
+      <li><b>Lee tus datos</b><span>Vueltas, sectores, regularidad, neumáticos y la forma de tus pedales y volante.</span></li>
+      <li><b>Actúa en la app</b><span>Te deja botones listos: <em>Comparar las vueltas 7 y 10</em>, <em>Aplicar al setup</em>, <em>Probar en el simulador</em>, <em>Fijar el objetivo de consumo</em>. Nada pasa sin tu clic.</span></li>
+      <li><b>Guiones y automatizaciones</b><span>Informe tras la carrera, coaching de la tanda, preparar la carrera… y se pueden lanzar solos al acabar.</span></li>
+      <li><b>Memoria</b><span>Recuerda lo aprendido de cada coche y circuito.</span></li>
+      <li><b>Recortes</b><span>Marcas una zona de una gráfica y se centra ahí.</span></li>
+      <li><b>La IA que tú quieras</b><span>Gemini (gratis), ChatGPT, Claude, Groq, Mistral o un modelo en tu propio PC.</span></li>
     </ul>
   </div>
+</section>
 
-  <div class="tienda" data-ui data-revela>
-    <p class="med-cab"><b>Tienda</b><span>Con el dinero que dan los ejercicios y la racha</span></p>
-    <div class="tienda-fila" data-tienda>
-      <button type="button" class="ti ti-tema" data-tema="theme_daytona" aria-pressed="false"><small>Tema HUD</small><b>Daytona</b><span>Azul acero y naranja quemado</span></button>
-      <button type="button" class="ti ti-tema t2" data-tema="theme_bathurst" aria-pressed="false"><small>Tema HUD</small><b>Bathurst</b><span>Púrpura y cian</span></button>
-      <div class="ti"><small>Boost</small><b>Training Boost</b><span>+50 % de XP la próxima sesión</span></div>
-      <div class="ti"><small>Boost</small><b>$ Boost</b><span>+50 % de $ la próxima sesión</span></div>
-      <div class="ti"><small>Modificador</small><b>No HUD</b><span>Repites el reto sin HUD de apoyo: más XP</span></div>
-      <div class="ti"><small>Modificador</small><b>Hard Mode</b><span>Te exige Oro: más XP si lo consigues</span></div>
-      <div class="ti"><small>Título</small><b>Telemetry Nerd</b><span>Para lucir en tu perfil</span></div>
-      <button type="button" class="ti ti-tema t3" data-tema="theme_suzuka" aria-pressed="false"><small>Tema HUD</small><b>Suzuka</b><span>Carmesí y blanco</span></button>
-    </div>
-    <div class="temas">
-      <p><b>Pruébalos aquí:</b> pulsa un tema y esta web se pone sus colores.</p>
-      <div class="temas-fila" data-temas></div>
-    </div>
+<section class="motiva" data-motiva aria-labelledby="motiva-t">
+  <div class="motiva-txt">
+    <h2 id="motiva-t" data-trocea>Mejorar no es una línea recta.</h2>
+    <p>Hay días en los que todo sale y días en los que no bates tu mejor vuelta por mucho que lo intentes. Lo que cuenta es volver.</p>
+  </div>
+  <svg class="motiva-graf" data-progreso viewBox="0 0 1000 360" aria-label="32 vueltas reales en Brands Hatch: los tiempos suben y bajan y la mejor vuelta baja a escalones"></svg>
+  <p class="motiva-pie"><span class="g">●</span> más rápida que la anterior · <span class="p">●</span> más lenta · <span class="o">━</span> tu mejor vuelta hasta ese momento. 32 vueltas reales del autor de Brum en Brands Hatch (Assetto Corsa EVO).</p>
+</section>
+
+<section class="academia" id="academia" aria-labelledby="aca-t">
+  <div class="aca-cab">
+    <p class="eti">Si estás empezando</p>
+    <h2 id="aca-t" data-trocea>La academia.</h2>
+    <p>Aprender a pilotar frustra. Por eso Brum también es un juego: ejercicios con medalla, licencia, racha y una tienda donde gastar lo que ganas.</p>
+  </div>
+  <ol class="aca-pasos" data-pasos>
+    <li><b>1</b><span><strong>Lee la ficha.</strong> Qué hacer y qué pide el oro, la plata y el bronce.</span></li>
+    <li><b>2</b><span><strong>Conduce.</strong> Brum graba y cuenta las vueltas solo.</span></li>
+    <li><b>3</b><span><strong>Te corrige.</strong> Te dice qué falló y en qué vuelta.</span></li>
+    <li><b>4</b><span><strong>Medalla.</strong> XP, dinero de la app y puntos de licencia.</span></li>
+  </ol>
+  <div class="aca-rejilla" data-aca>
+    <article><img src="assets/app/ejercicios.webp" loading="lazy" alt="Ejercicios"><h3>18 ejercicios, 4 niveles</h3><p>De Fundamentos (salir, frenar donde toca, no pisar fuera) a Maestría. Los niveles se abren con la XP que ganas.</p></article>
+    <article><img src="assets/app/perfil.webp" loading="lazy" alt="Perfil y licencia"><h3>Licencia de Rookie a A</h3><p>Los ejercicios suman puntos de licencia; quedarte sin estrellas resta. Medallas como Zero Lock o Metronome.</p></article>
+    <article><div class="racha" data-racha aria-label="Lo que paga cada día seguido: 60, 70, 80, 90 y 100 dólares">
+      <div style="--h:60%"><b>60 $</b><i></i><span>Día 1</span></div><div style="--h:70%"><b>70 $</b><i></i><span>Día 2</span></div><div style="--h:80%"><b>80 $</b><i></i><span>Día 3</span></div><div style="--h:90%"><b>90 $</b><i></i><span>Día 4</span></div><div style="--h:100%"><b>100 $</b><i></i><span>Día 5+</span></div>
+      <p class="hitos">Hitos: 3 · 7 · 14 · 30 · 60 · 100 · 200 · 365 días</p></div>
+      <h3>La racha: volver cada día</h3><p>Cada día seguido paga más, hasta 100 $ al día si sales a pista. Un día sin entrar la rompe: lo que cuenta es la constancia.</p></article>
+    <article><img src="assets/app/tienda.webp" loading="lazy" alt="Tienda"><h3>Tienda</h3><p>Temas para el HUD, boosts de XP y dinero, modificadores como Hard Mode y títulos para tu perfil.</p></article>
   </div>
 </section>
 
-<!-- ===================== BANCO DE DATOS ===================== -->
-<section class="banco" id="telemetria" aria-labelledby="banco-t">
-  <div class="banco-texto" data-revela>
-    <h2 id="banco-t">Todo lo que hace el coche, grabado.</h2>
-    <p>Debajo de los ejercicios hay telemetría de verdad: fuerzas G, pedales, volante, temperatura y presión de cada neumático, frenos y suspensión. Esto es una vuelta real, a velocidad real: arrastra la barra de abajo para ir a cualquier punto.</p>
+<section class="feedback" id="feedback" aria-labelledby="fb-t">
+  <div class="fb-txt">
+    <p class="eti">Lo más valioso que puedes darnos</p>
+    <h2 id="fb-t" data-trocea>Brum se hace contigo.</h2>
+    <p>En <strong>Inicio</strong>, el botón <strong>«Mándame feedback»</strong> abre un formulario: una idea, un fallo o lo que eches en falta. Lo leemos todo, lo valoramos de verdad y lo que pedís acaba en la app.</p>
+    <p class="fb-pasos"><span>Inicio</span> → <span>Mándame feedback</span> → <span>Idea · Fallo · Otro</span> → <span>Enviar</span></p>
   </div>
-  <figure class="banco-fig">
-    <div class="banco-panel" data-ui data-banco>
-      <div class="bc-cab">
-        <span class="bc-fase" data-bc-fase>Rodando</span>
-        <span class="bc-lect"><b data-bc-t>0:00.000</b><span><b data-bc-kmh>0</b> km/h</span><span>Marcha <b data-bc-marcha>3</b></span></span>
-      </div>
-      <div class="bc-gg">
-        <small>Diagrama GG</small>
-        <canvas data-bc-gg width="360" height="360" aria-hidden="true"></canvas>
-        <p class="bc-gg-n"><span>Lateral <b data-bc-glat>0.00</b> G</span><span>Longitudinal <b data-bc-glon>0.00</b> G</span></p>
-      </div>
-      <div class="bc-coche">
-        <div class="bc-rueda r-di" data-rueda="0"><small>Delantera izq.</small><b><span data-tt>0</span>°</b><span class="bc-psi"><span data-tp>0</span> psi</span><span class="bc-fr">Freno <b data-bt>0</b>°</span><span class="bc-su" title="Suspensión"><i data-su></i></span></div>
-        <svg class="bc-silueta" viewBox="0 0 160 300" aria-hidden="true">
-          <path class="bc-carro" d="M80 8c-26 0-44 14-48 40l-6 52v110l6 44c4 24 22 38 48 38s44-14 48-38l6-44V100l-6-52C124 22 106 8 80 8z" />
-          <path class="bc-cabina" d="M52 120c8-10 48-10 56 0l-4 70c-12 6-36 6-48 0z" />
-          <rect class="r-di" x="4" y="52" width="22" height="56" rx="6" /><circle class="bc-disco" data-disco="0" cx="15" cy="80" r="7" />
-          <rect class="r-dd" x="134" y="52" width="22" height="56" rx="6" /><circle class="bc-disco" data-disco="1" cx="145" cy="80" r="7" />
-          <rect class="r-ti" x="4" y="200" width="22" height="56" rx="6" /><circle class="bc-disco" data-disco="2" cx="15" cy="228" r="7" />
-          <rect class="r-td" x="134" y="200" width="22" height="56" rx="6" /><circle class="bc-disco" data-disco="3" cx="145" cy="228" r="7" />
-        </svg>
-        <div class="bc-rueda r-dd" data-rueda="1"><small>Delantera der.</small><b><span data-tt>0</span>°</b><span class="bc-psi"><span data-tp>0</span> psi</span><span class="bc-fr">Freno <b data-bt>0</b>°</span><span class="bc-su" title="Suspensión"><i data-su></i></span></div>
-        <div class="bc-rueda r-ti" data-rueda="2"><small>Trasera izq.</small><b><span data-tt>0</span>°</b><span class="bc-psi"><span data-tp>0</span> psi</span><span class="bc-fr">Freno <b data-bt>0</b>°</span><span class="bc-su" title="Suspensión"><i data-su></i></span></div>
-        <div class="bc-rueda r-td" data-rueda="3"><small>Trasera der.</small><b><span data-tt>0</span>°</b><span class="bc-psi"><span data-tp>0</span> psi</span><span class="bc-fr">Freno <b data-bt>0</b>°</span><span class="bc-su" title="Suspensión"><i data-su></i></span></div>
-      </div>
-      <div class="bc-mandos">
-        <div class="bc-pedal bc-freno"><small>Freno</small><span class="bc-tubo"><i data-bc-freno></i></span><b data-bc-frn>0</b></div>
-        <div class="bc-pedal bc-gas"><small>Gas</small><span class="bc-tubo"><i data-bc-gas></i></span><b data-bc-gasn>0</b></div>
-        <div class="bc-volante"><small>Volante</small><span class="bc-vol"><i data-bc-vol></i></span></div>
-      </div>
-      <div class="bc-linea">
-        <button type="button" class="bc-play" data-bc-play aria-pressed="false" aria-label="Pausar la vuelta">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8 5v14M16 5v14" /><path class="i-sigue" d="M7 5l12 7-12 7z" /></svg>
-        </button>
-        <div class="bc-pista">
-          <canvas data-bc-vel aria-hidden="true"></canvas>
-          <span class="bc-cursor" data-bc-cursor aria-hidden="true"></span>
-          <input class="bc-rango" type="range" min="0" max="74.8" step="0.1" value="0" data-bc-rango aria-label="Momento de la vuelta, en segundos">
-        </div>
-      </div>
-    </div>
-    <figcaption>Oulton Park con el Mazda MX-5 ND Cup en Assetto Corsa EVO: los canales que grabó Brum en una vuelta de 1:14.847, dibujados por esta web. Cada rueda va en su color, como en la app.</figcaption>
-  </figure>
-</section>
-
-<!-- ===================== PESTAÑAS ===================== -->
-<section class="pestanas" aria-labelledby="pest-t">
-  <div class="pest-cab" data-revela>
-    <h2 id="pest-t">Siete pestañas para mirarlo con lupa.</h2>
-    <p>Después de la tanda, el Historial lo ordena todo: General, Suspensión, Neumáticos y frenos, Dinámica, Fiabilidad, Pista y ayudas y Matemáticos. Y los gráficos X-Y que quieras, como el diagrama GG. Encima de cualquiera puedes dibujar flechas, rayas y notas, y se quedan con la tanda.</p>
-  </div>
-  <div class="pest-rejilla">
-    <figure class="pest" data-revela><a href="assets/capturas/general-1600.webp"><img src="assets/capturas/general-1600.webp" width="1600" height="814" loading="lazy" alt="Pestaña General comparando tres vueltas: delta, velocidad, volante, freno y acelerador"></a><figcaption><b>General</b>Tres vueltas una encima de otra: delta, velocidad, volante, freno y acelerador.</figcaption></figure>
-    <figure class="pest" data-revela><a href="assets/capturas/neumaticos-1600.webp"><img src="assets/capturas/neumaticos-1600.webp" width="1600" height="814" loading="lazy" alt="Pestaña Neumáticos y frenos: temperatura por zonas de cada rueda, del núcleo y presión"></a><figcaption><b>Neumáticos y frenos</b>Temperatura de cada neumático por zonas, la del núcleo y la presión. También frenos, carga y caída.</figcaption></figure>
-    <figure class="pest" data-revela><a href="assets/capturas/dinamica-1600.webp"><img src="assets/capturas/dinamica-1600.webp" width="1600" height="814" loading="lazy" alt="Pestaña Dinámica: G lateral, G longitudinal, giro del coche y deslizamiento de rueda"></a><figcaption><b>Dinámica</b>G lateral y longitudinal, giro del coche y deslizamiento de cada rueda.</figcaption></figure>
-    <figure class="pest" data-revela><a href="assets/capturas/suspension-1600.webp"><img src="assets/capturas/suspension-1600.webp" width="1600" height="814" loading="lazy" alt="Pestaña Suspensión: recorrido e histogramas de velocidad del amortiguador por rueda"></a><figcaption><b>Suspensión</b>Recorrido de cada rueda y los histogramas de velocidad y recorrido del amortiguador.</figcaption></figure>
+  <div class="fb-escena" data-fb>
+    <img class="fb-tira" src="assets/app/fb-tira.webp" alt="Bloque «Apoya Brum» de la pestaña Inicio, con el botón «Mándame feedback»">
+    <img class="fb-dialogo" src="assets/app/feedback.webp" alt="Formulario «Mándame feedback» de Brum">
   </div>
 </section>
 
-<!-- ===================== RÁFAGA ===================== -->
-<section class="rafaga" aria-labelledby="rafaga-t">
-  <div class="rafaga-video" data-ui>
-    <video data-rafaga muted loop playsinline autoplay preload="metadata" poster="assets/video/delta-poster.webp" width="1600" height="346" aria-label="La barra de delta y los sectores de En vivo en una tanda real: primero en verde, luego en rojo">
-      <source src="assets/video/delta.mp4" type="video/mp4">
-    </video>
-  </div>
-  <div class="rafaga-texto">
-    <h2 id="rafaga-t"><span class="g">Verde: vas más rápido.</span><br><span class="p">Rojo: la estás palmando.</span></h2>
-    <p>Así se ve En vivo mientras conduces: el delta contra tu mejor vuelta y cada sector, al momento. Tanda real, a doble velocidad.</p>
-  </div>
-  <div class="rafaga-sec" aria-label="Sectores de una vuelta real en Oulton Park contra la anterior: S1 −1.05, S2 +0.31, S3 −0.18; la vuelta, −0.93 s">
-    <div class="rs gana" style="--i:0"><small>S1</small><b>−1.05</b></div>
-    <div class="rs pierde" style="--i:1"><small>S2</small><b>+0.31</b></div>
-    <div class="rs gana" style="--i:2"><small>S3</small><b>−0.18</b></div>
-    <div class="rs gana rs-total" style="--i:3"><small>Vuelta</small><b>−0.93</b></div>
-  </div>
+<section class="banda" id="simuladores">
+  <h2 class="gran" data-trocea>Diez simuladores.</h2>
+  <p class="sub">Eliges el tuyo y Brum graba solo.</p>
+  <ul class="sims" data-sims>
+    <li>iRacing</li><li>Assetto Corsa</li><li>Assetto Corsa EVO</li><li>Le Mans Ultimate</li><li>Automobilista 2</li>
+    <li>rFactor 2</li><li>RaceRoom</li><li>F1</li><li>DiRT Rally 2.0 <small>en pruebas</small></li><li>EA WRC <small>en pruebas</small></li>
+  </ul>
 </section>
 
-<!-- ===================== DELTA ===================== -->
-<section class="delta" id="delta" data-delta data-estado="gana" aria-labelledby="delta-t">
-  <div class="delta-texto">
-    <h2 id="delta-t"><span data-delta-palabra>Aquí ganas.</span></h2>
-    <p>Después, el Comparador pone dos vueltas una encima de otra, metro a metro. Arrastra por esta y mira dónde se va el tiempo.</p>
-  </div>
-  <div class="delta-frag" data-ui>
-    <div class="delta-lectura">
-      <p class="delta-n"><span data-delta-n>−0.000</span><small>s en 100 m</small></p>
-      <p class="delta-info"><span data-delta-m>0 m</span> · <span data-delta-s>Sector 1</span> · <span data-delta-local>delta acumulado ±0.000 s</span></p>
-    </div>
-    <div class="delta-graf" data-delta-graf>
-      <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
-        <g class="dg-sectores"></g>
-        <path class="dg-vel dg-ant" data-vel-ant />
-        <path class="dg-vel dg-nue" data-vel-nue />
-        <g class="dg-delta"></g>
-        <line class="dg-cursor" data-cursor x1="0" x2="0" y1="0" y2="300" />
-      </svg>
-      <div class="delta-leyenda" aria-hidden="true">
-        <span class="lg-nue">Nueva 1:14.847</span>
-        <span class="lg-ant">Anterior 1:15.777</span>
-        <span class="lg-d">Delta: <i class="g">ganas</i> / <i class="p">pierdes</i></span>
-      </div>
-    </div>
-    <label class="rango">
-      <span class="vh">Metro de la vuelta</span>
-      <input type="range" min="0" max="2661" step="1" value="0" data-delta-rango>
-    </label>
-    <div class="delta-saltos">
-      <button type="button" class="chip" data-salto="gana">Dónde más gano</button>
-      <button type="button" class="chip" data-salto="pierde">Dónde más pierdo</button>
-    </div>
-  </div>
-  <p class="pie-dato">Oulton Park · Mazda MX-5 ND Cup · Assetto Corsa EVO · 1:14.847 contra 1:15.777. Telemetría real grabada con Brum.</p>
-</section>
-
-<!-- ===================== MEJORA ===================== -->
-<section class="mejora" id="mejora" aria-labelledby="mejora-t">
-  <div class="mejora-foto" aria-hidden="true"><img src="assets/fotos/zandvoort.webp" width="1920" height="1279" alt="" loading="lazy" data-parallax></div>
-  <div class="mejora-in">
-    <div class="mejora-texto" data-revela>
-      <h2 id="mejora-t">Mejorar no es una línea recta.</h2>
-      <p class="frase">La progresión real se parece a esto: días en los que todo sale y días en los que no bates tu mejor vuelta por mucho que lo intentes. Aquí, un día baja a 1:00.804; al siguiente, cada tanda se acerca un poco más (1:01.665, 1:01.614, 1:01.029) sin llegar. Hay días así. Por eso Brum premia la racha: lo que cuenta es volver.</p>
-    </div>
-    <div class="vueltas" data-ui data-vueltas>
-      <div class="vueltas-lectura" aria-live="polite">
-        <p class="vl-t" data-vl-t>1:00.804</p>
-        <p class="vl-i" data-vl-i>Vuelta 13 de 32 · nueva mejor</p>
-      </div>
-      <div class="vueltas-graf">
-        <svg viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true" data-vueltas-svg></svg>
-        <div class="vueltas-puntos" data-vueltas-puntos></div>
-      </div>
-      <p class="vueltas-ley"><span><i class="g"></i>Más rápida que la anterior</span><span><i class="p"></i>Más lenta que la anterior</span><span><i class="m"></i>Tu mejor vuelta hasta ese momento</span></p>
-    </div>
-    <p class="pie-dato">Vueltas válidas reales del autor de Brum en Brands Hatch con el Mini (Assetto Corsa EVO). Foto de fondo: Circuit Zandvoort, de dronepicr (CC BY 2.0).</p>
-  </div>
-</section>
-
-<!-- ===================== HERRAMIENTAS ===================== -->
-<section class="herr" id="herramientas" data-herr aria-labelledby="herr-t">
-  <div class="herr-lista">
-    <h2 id="herr-t">Para los que van a por todas.</h2>
-    <div class="herr-paso" data-herr-paso="0"><h3>La tanda entera, de un vistazo.</h3><p>Vuelta a vuelta: cada tiempo contra tu mejor, la media y la ideal, la tendencia, la degradación y el consumo. ¿Un trompo o un repostaje? Un botón y esa vuelta deja de contar en las cuentas.</p></div>
-    <div class="herr-paso" data-herr-paso="1"><h3>Tu estrategia de carrera.</h3><p>Dile cuánto dura la carrera, en vueltas o en minutos, y con el ritmo y el consumo de tu tanda Brum te dice cuántas vueltas salen, cuánta gasolina meter con una de margen y cuánto caerá el ritmo.</p></div>
-    <div class="herr-paso" data-herr-paso="2"><h3>Curva a curva.</h3><p>Cada vuelta partida en las curvas del circuito: el tiempo de cada una, tu vuelta teórica y en qué curva se te va cada décima.</p></div>
-    <div class="herr-paso" data-herr-paso="3"><h3>Tus propios canales.</h3><p>Escribe una fórmula y Brum la dibuja: G combinada, solape de freno y acelerador, rake, balance por recorridos…</p></div>
-    <div class="herr-paso" data-herr-paso="4"><h3>Setups de AC y AC EVO.</h3><p>Lee y edita tus setups de Assetto Corsa y Assetto Corsa EVO con los rangos reales de cada coche, combustible y estrategia incluidos.</p></div>
-    <div class="herr-paso" data-herr-paso="5"><h3>Exporta y comparte.</h3><p>Pasa una tanda a MoTeC i2 o mándasela a otro piloto en un archivo .brum. La que te manden se abre con doble clic.</p></div>
-  </div>
-  <div class="herr-media">
-    <div class="herr-marco" data-ui>
-      <img data-herr-img="0" src="assets/capturas/vuelta-a-vuelta-1600.webp" width="1600" height="814" loading="lazy" alt="Vuelta a vuelta de una tanda de 38 vueltas en Cascavel: el tiempo de cada vuelta con la mejor, la media y la ideal, y la vuelta 24 fuera de las estimaciones">
-      <img data-herr-img="1" src="assets/capturas/carrera-1600.webp" width="1600" height="814" loading="lazy" alt="La cuenta de una carrera de 45 minutos: 32 vueltas, 31 litros y 32 con una vuelta de margen">
-      <img data-herr-img="2" src="assets/capturas/sectores-1600.webp" width="1600" height="814" loading="lazy" alt="Sectores por curva: el tiempo de cada vuelta en cada curva y la vuelta teórica">
-      <img data-herr-img="3" src="assets/capturas/canales-1600.webp" width="1600" height="814" loading="lazy" alt="Editor de canales matemáticos con la lista de canales y la fórmula">
-      <img data-herr-img="4" src="assets/capturas/setup-1600.webp" width="1600" height="814" loading="lazy" alt="Setup del Mazda MX-5 ND con combustible y estrategia de paradas">
-      <img data-herr-img="5" src="assets/capturas/historial-1600.webp" width="1600" height="814" loading="lazy" alt="Historial con la tabla de vueltas por sectores y la telemetría de Nürburgring">
-    </div>
-  </div>
-</section>
-
-<!-- ===================== SIMULADORES ===================== -->
-<section class="sims" id="simuladores" aria-labelledby="sims-t">
-  <div class="tablero">
-    <div class="ficha ficha-cabeza" data-revela><h2 id="sims-t">Seis simuladores.</h2><p>Eliges el tuyo y Brum graba solo.</p></div>
-    <div class="ficha" data-revela><b>Assetto Corsa</b><span>Ejercicios y Setup</span></div>
-    <div class="ficha" data-revela><b>Assetto Corsa EVO</b><span>Ejercicios y Setup</span></div>
-    <div class="ficha" data-revela><b>Automobilista 2</b><span>Ejercicios</span></div>
-    <div class="ficha" data-revela><b>rFactor 2</b><span>Ejercicios, con el plugin de memoria compartida</span></div>
-    <div class="ficha" data-revela><b>Le Mans Ultimate</b><span>Telemetría. Ejercicios: todavía no</span></div>
-    <div class="ficha" data-revela><b>iRacing</b><span>Telemetría. Ejercicios: todavía no</span></div>
-    <div class="ficha ficha-proximo" data-revela>
-      <b>Coach con IA</b><span>A punto de llegar: una IA conectada a Brum que lee tus datos y te ayuda a entenderlos. Todavía no está en la app.</span>
-    </div>
-    <div class="ficha ficha-comunidad" data-revela>
-      <img src="assets/capturas/comunidad-800.webp" width="800" height="407" loading="lazy" alt="" aria-hidden="true">
-      <b>Comunidad</b><span>Ya está en la app, en desarrollo: rankings por circuito y coche, ligas y rivales.</span>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== EN DESARROLLO ===================== -->
-<section class="obras" id="obras" aria-labelledby="obras-t">
-  <div class="obras-texto" data-revela>
-    <h2 id="obras-t">Brum está en obras.</h2>
-    <p>Es una beta que ya puedes usar para entrenar, grabar y analizar tus tandas. Seguimos en construcción: hay fallos y funciones por terminar. Lo que me cuentes decide qué se hace después, así que si algo no va, si echas algo en falta o tienes una idea, escríbeme.</p>
-    <div class="obras-acciones">
-      <a class="boton" href="mailto:angelrubioramos@gmail.com?subject=Feedback%20de%20Brum">Mandar feedback</a>
-      <a class="enlace-fuerte" href="https://ko-fi.com/angelrubioramos">O invítame a un café</a>
-    </div>
-    <p class="obras-nota">También desde la app: «Mándame feedback», en Inicio.</p>
-  </div>
-  <div class="trabajo" data-revela>
-    <h3>En lo que estoy trabajando</h3>
-    <ul>
-      <li class="tr-ia"><b>Coach con IA</b><span>A punto de llegar. Una IA conectada a Brum que lee tu telemetría y te ayuda a entender tus datos y qué hacer con ellos.</span></li>
-      <li><b>Cada curva con su número</b><span>Brum está aprendiendo dónde está cada curva de cada circuito, para que el coach te hable de «la curva 4» y no del metro 1250.</span></li>
-      <li><b>Comunidad</b><span>Ya está en la app y sigue en desarrollo: rankings por circuito y coche, ligas y rivales.</span></li>
-      <li><b>Lo que me pidas</b><span>Si algo falla o echas algo en falta, díselo desde la app.</span></li>
-    </ul>
-  </div>
-  <div class="versiones" data-ui data-versiones>
-    <p class="ver-cab"><b>Versiones</b><button class="ver-repetir" type="button" aria-label="Repetir la animación de versiones" title="Otra vez" data-ver-repetir><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8a8 8 0 1 0 1 7M19 3v6h-6"/></svg></button></p>
-    <div class="ver-teatro">
-    <div class="ver-ventana" tabindex="0" role="region" aria-label="Historial de versiones, de la actual a las anteriores">
-    <ol>
-      <li><b>0.3.0</b><span>30/09</span></li>
-      <li><b>0.4.0</b><span>05/10</span></li>
-      <li><b>0.5.0</b><span>11/10</span></li>
-      <li><b>0.5.1</b><span>11/10</span></li>
-      <li><b>0.6.0</b><span>15/10</span></li>
-      <li><b>0.6.1</b><span>15/10</span></li>
-      <li><b>0.6.2</b><span>17/10</span></li>
-      <li><b>0.6.3</b><span>18/10</span></li>
-      <li><b>0.7.0</b><span>19/10</span></li>
-      <li><b>0.7.1</b><span>19/10</span></li>
-      <li><b>0.7.3</b><span>19/10</span></li>
-      <li><b>0.7.4</b><span>20/10</span></li>
-      <li><b>0.7.5</b><span>21/10</span></li>
-      <li><b>0.8.0</b><span>21/10</span></li>
-      <li><b>0.8.1</b><span>22/10</span></li>
-      <li><b>0.8.2</b><span>23/10</span></li>
-      <li><b>0.8.3</b><span>24/10</span></li>
-      <li><b>0.8.4</b><span>26/10</span></li>
-      <li><b>0.8.5</b><span>27/10</span></li>
-      <li><b>0.8.6</b><span>28/10</span></li>
-      <li><b>0.9.0</b><span>01/11</span></li>
-      <li><b>0.9.1</b><span>07/11</span></li>
-      <li><b>0.9.2</b><span>21/11</span></li>
-      <li class="ver-hoy"><b>0.9.3</b><span>13/12 · la de ahora</span><span class="ver-ojos" aria-hidden="true"><i></i><i></i></span><svg class="ver-guante" viewBox="0 0 100 60" aria-hidden="true"><path d="M0 29h47v14H0z" fill="currentColor"/><path d="M48 19q0-9 10-9h21q11 0 11 12v8q10 1 7 11l-4 9H57q-10 0-10-10z" fill="currentColor" stroke="#0B0B0B" stroke-width="3"/><path d="M67 14v12m12-12v12M57 33h20" fill="none" stroke="#0B0B0B" stroke-width="3"/></svg></li>
-    </ol>
-    </div>
-    <div class="ver-intrusa" aria-hidden="true"><b>1.0</b><span class="ver-ojos"><i></i><i></i></span></div>
-    </div>
-    <p class="ver-siguiente"><b>1.0 en camino</b><span>Coach con IA… y lo que pidas</span></p>
-  </div>
-</section>
-
-<!-- ===================== PIANOS ===================== -->
-<section class="pianos" aria-label="Cada metro cuenta">
-  <img src="assets/fotos/pianos.webp" width="1920" height="600" loading="lazy" alt="" aria-hidden="true" data-parallax>
-  <p data-revela>Cada frenada, cada piano y cada metro quedan grabados. Lo siguiente: una IA que te ayude a entenderlos.</p>
-</section>
-
-<!-- ===================== PREGUNTAS ===================== -->
-<section class="faq" id="preguntas" aria-labelledby="faq-t">
-  <h2 id="faq-t">Antes de bajarla.</h2>
-  <div class="faq-lista">
-    <details name="faq" open><summary>Soy muy novato. ¿Me sirve?<i aria-hidden="true"></i></summary><p>Es justo para eso. Fundamentos está abierto desde el primer día y empieza por lo básico: salir desde parado, frenar siempre en el mismo sitio y no pisar fuera.</p></details>
-    <details name="faq"><summary>¿Cuánto cuesta?<i aria-hidden="true"></i></summary><p>Nada. Brum es gratis. Si te ayuda, puedes <a href="https://ko-fi.com/angelrubioramos">invitarme a un café en Ko-fi</a>.</p></details>
-    <details name="faq"><summary>¿Está terminada?<i aria-hidden="true"></i></summary><p>Es una beta en construcción, pero ya usable: puedes entrenar, grabar y analizar tus tandas. Aún hay fallos y funciones por terminar. La Comunidad está en pruebas y el coach con IA llegará pronto. Si algo falla, <a href="mailto:angelrubioramos@gmail.com?subject=Feedback%20de%20Brum">cuéntamelo</a>.</p></details>
-    <details name="faq"><summary>¿Qué necesito?<i aria-hidden="true"></i></summary><p>Un PC con Windows 10 u 11 de 64 bits y uno de los seis simuladores. El instalador pesa unos 127 MB.</p></details>
-    <details name="faq"><summary>Windows dice «Windows protegió tu PC».<i aria-hidden="true"></i></summary><p>Es normal: el instalador todavía no está firmado. Pulsa «Más información» y luego «Ejecutar de todas formas».</p></details>
-    <details name="faq"><summary>¿Mis datos salen de mi PC?<i aria-hidden="true"></i></summary><p>No. Las tandas y la telemetría se guardan en tu PC. Para grabar, entrenar y analizar no hace falta cuenta ni conexión.</p></details>
-    <details name="faq"><summary>¿Necesito volante?<i aria-hidden="true"></i></summary><p>Brum lee lo que manda el simulador, así que graba igual con volante que con mando.</p></details>
-    <details name="faq"><summary>¿rFactor 2 necesita algo más?<i aria-hidden="true"></i></summary><p>Sí: el plugin rF2SharedMemoryMapPlugin64.dll activado dentro del juego. Lo más fácil es instalarlo con SimHub o con Crew Chief.</p></details>
-    <details name="faq"><summary>¿Cómo actualizo?<i aria-hidden="true"></i></summary><p>Descarga la versión nueva desde esta página e instálala encima. Tus tandas se quedan donde estaban.</p></details>
-  </div>
-</section>
-
-<!-- ===================== DESCARGAR ===================== -->
-<section class="final" id="descargar" aria-labelledby="final-t">
-  <div class="final-texto">
-    <h2 id="final-t">Tu primer ejercicio,<br>hoy mismo.</h2>
-    <p>Descarga la beta y empieza por Fundamentos. Ya puedes entrenar y analizar tus tandas; Brum sigue en construcción.</p>
-    <ol class="pasos">
-      <li>Descarga el instalador.</li>
-      <li>Si Windows avisa, pulsa «Más información» y «Ejecutar de todas formas».</li>
-      <li>Abre Brum, elige <b data-paso-sim>Assetto Corsa</b> y ve a Ejercicios.</li>
-    </ol>
-  </div>
-  <form class="dialogo" data-ui data-dialogo action="https://github.com/aangeelr/brum/releases/latest/download/Brum-instalador.exe" method="get">
-    <p class="dlg-t">Tu primera tanda</p>
-    <label class="dlg-campo"><span>Simulador</span>
-      <select data-dlg-sim>
-        <option>Assetto Corsa</option>
-        <option>Assetto Corsa EVO</option>
-        <option>Automobilista 2</option>
-        <option>rFactor 2</option>
-        <option>Le Mans Ultimate</option>
-        <option>iRacing</option>
-      </select>
-    </label>
-    <label class="dlg-campo"><span>Nombre de la tanda</span>
-      <input type="text" value="Mi primera tanda" maxlength="40" data-dlg-nombre>
-    </label>
-    <fieldset class="dlg-seg"><legend>Para empezar</legend>
-      <label><input type="radio" name="modo" value="ahora" checked><span>Un ejercicio</span></label>
-      <label><input type="radio" name="modo" value="ya"><span>Rodar libre</span></label>
-    </fieldset>
-    <p class="dlg-guardar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6" /></svg>Guardar la tanda <b data-dlg-prev>«Mi primera tanda»</b></p>
-    <a class="boton boton-dlg" href="https://github.com/aangeelr/brum/releases/latest/download/Brum-instalador.exe">Descargar Brum 0.9.3</a>
-    <p class="dlg-nota">Beta en construcción · Windows 10 y 11 · 127 MB · gratis</p>
-  </form>
+<section class="final">
+  <h2 class="gran" data-trocea>Sal a pista.</h2>
+  <a class="b-boton" href="https://github.com/aangeelr/brum/releases/latest/download/Brum-instalador.exe">Descargar Brum 0.9.3</a>
+  <p class="sub">Windows 10 y 11 · Gratis · En desarrollo</p>
+  <p class="pie"><a href="anterior.html">Ver la web anterior</a> · Todas las pantallas son capturas de la app con datos reales. iRacing, Assetto Corsa y demás son marcas de sus dueños. Animaciones con <a href="https://animejs.com/">anime.js</a> (MIT).</p>
 </section>
 
 </main>
 
-<!-- ===================== PIE ===================== -->
-<footer class="pie">
-  <div class="pie-tab pie-frase">
-    <p>Brum · Sim Racing Academy. Gratis, para Windows, en desarrollo y con tus datos en tu PC.</p>
-    <small>Assetto Corsa, Automobilista 2, rFactor 2, Le Mans Ultimate e iRacing son marcas de sus dueños. Brum no está afiliado a ellos.</small>
-  </div>
-  <nav class="pie-tab pie-nav" aria-label="Pie">
-    <a href="#ejercicios">Ejercicios</a>
-    <a href="#niveles">Niveles</a>
-    <a href="#telemetria">Telemetría</a>
-    <a href="#obras">En desarrollo</a>
-    <a href="#descargar">Descargar</a>
-  </nav>
-  <div class="pie-tab pie-version"><p>Beta 0.9.3</p><small>Ya usable · Seguimos construyéndola</small></div>
-  <div class="pie-tab pie-correo"><small>Fallos, ideas o lo que sea</small><a href="mailto:angelrubioramos@gmail.com?subject=Feedback%20de%20Brum">angelrubioramos@gmail.com</a></div>
-  <div class="pie-tab pie-marca"><img src="assets/img/logo.png" width="1353" height="333" loading="lazy" alt="Brum · Sim Racing Academy"></div>
-  <a class="pie-tab pie-kofi" href="https://ko-fi.com/angelrubioramos">
-    <span>Invítame a un café</span>
-    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 38 10M16 10h22v22" /></svg>
-  </a>
-  <p class="pie-creditos">Fotos: «Aerial view of F1 Motorsport race track Circuit Zandvoort» de dronepicr (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/w/index.php?curid=80678979">Wikimedia Commons</a>), oscurecida. «Istanbul park turn 1 and pit lane exit» de Homonihilis (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, <a href="https://commons.wikimedia.org/w/index.php?curid=6949692">Wikimedia Commons</a>), recortada y oscurecida. Capturas y telemetría: Brum.</p>
-  <details class="pie-estadisticas" id="estadisticas" data-estadisticas>
-    <summary>Estadísticas de descargas</summary>
-    <p data-descargas hidden aria-live="polite"></p>
-    <noscript>Consulta las cifras en <a href="https://github.com/aangeelr/brum/releases">GitHub Releases</a>.</noscript>
-  </details>
-</footer>
-
 <script src="js/datos.js" defer></script>
-<script src="js/brum.js?v=20261023d" defer></script>
-<script src="js/descargas.js?v=20261023b" defer></script>
+<script src="js/vendor/anime.umd.min.js" defer></script>
+<script src="js/nueva.js?v=4" defer></script>
 </body>
 </html>
