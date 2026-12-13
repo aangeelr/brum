@@ -52,6 +52,7 @@ p { margin: 0; }
 .cap .nota { padding-left: 12px; border-left: 3px solid var(--naranja); font-size: 14px; color: var(--apagado) !important; }
 .cap-fin { left: 50%; bottom: auto; top: 50%; max-width: 640px; justify-items: center; text-align: center; translate: -50% -50%; }
 .cap-fin h2 { font-size: clamp(48px, 7vw, 110px); }
+.cap-fin .gratis { color: var(--naranja); }
 .cap-fin .b-boton { pointer-events: auto; }
 
 .mundo { position: absolute; z-index: 1; inset: 0 calc(var(--desvio) * -1) 0 var(--desvio); display: grid; place-items: center; transform-style: preserve-3d; }
@@ -186,3 +187,4 @@ p { margin: 0; }
 .pie { margin-top: 80px; max-width: 760px; font-size: 13px; color: var(--apagado); }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.cap .b-boton { text-shadow: none; }
