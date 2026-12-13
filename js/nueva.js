@@ -9,6 +9,37 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // ---------- Móvil: sin escena 3D. Cada capítulo es un bloque con su pantalla y su texto, uno debajo de otro ----------
+  // (La escena fija con scroll y 3D va bien en ordenador; en el móvil se quedaba atascada, así que ahí no se monta.)
+  if (matchMedia("(max-width: 820px), (pointer: coarse) and (max-width: 1024px)").matches) {
+    document.documentElement.classList.add("movil");
+    const FOTO = { vivo: ["vivo.mp4", "vivo.webp"], hud: ["hud-delta.webp"], comp: ["comp3.webp"], canales: ["neum.webp"], ia: ["ia2.webp"],
+      sim: ["sim.webp"], rig: ["rig.mp4", "rig.webp"], carrera: ["clasif.webp"] };
+    const lista = document.createElement("div");
+    lista.className = "movil-lista";
+    const port = $("[data-portada]");
+    lista.innerHTML = `<header class="m-portada"><h1>${port.querySelector(".p-l1").outerHTML}${port.querySelector(".p-l2").outerHTML}</h1><p>${port.querySelector("small").textContent}</p></header>`;
+    $$("[data-cap]").forEach((cap) => {
+      const f = FOTO[cap.dataset.cap];
+      if (!f) return;
+      const sec = document.createElement("section");
+      sec.className = "m-cap";
+      const medio = f[0].endsWith(".mp4")
+        ? `<video src="assets/app/${f[0]}" poster="assets/app/${f[1]}" muted loop playsinline preload="none"></video>`
+        : `<img src="assets/app/${f[0]}" alt="" loading="lazy">`;
+      sec.innerHTML = `<div class="m-pantalla">${medio}</div>` + cap.innerHTML;
+      lista.appendChild(sec);
+    });
+    $(".escenario").replaceWith(lista);
+    $$("video", lista).forEach((v) => new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.3 }).observe(v));
+    $$(".m-cap", lista).forEach((m) => {
+      m.style.opacity = 0;
+      onScroll({ target: m, enter: { target: "top", container: "bottom-=8%" }, onEnter: () => animate(m, { opacity: [0, 1], translateY: [40, 0], duration: 700, ease: "outExpo" }) });
+    });
+    initBandas();
+    return;
+  }
+
   const recorrido = $("[data-recorrido]"), V = $("[data-ventana]"), video = $("[data-video]");
   const cara = (n) => $(`[data-cara="${n}"]`);
   const ANCHO = 1924, ALTO = 1055;           // tamaño de las capturas
@@ -237,6 +268,8 @@
   let espera;
   addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(construye, 250); });
 
+  initBandas();
+  function initBandas() {
   // ---------- Bandas de después ----------
   $$("[data-trocea]").forEach((el) => {
     const { chars } = splitText(el, { chars: { class: "ch" } });
@@ -292,4 +325,5 @@
   const sims = $("[data-sims]");
   [...sims.children].forEach((c) => (c.style.opacity = 0));
   onScroll({ target: sims, enter: { target: "top", container: "bottom-=10%" }, onEnter: () => animate(sims.children, { opacity: [0, 1], scale: [0.6, 1], duration: 700, delay: stagger(60, { from: "center" }), ease: "outBack(1.6)" }) });
+  }
 })();
