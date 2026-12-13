@@ -44,7 +44,8 @@ p { margin: 0; }
 .p-l2 { color: var(--naranja); }
 .portada small { margin-top: 22px; max-width: 460px; font: 400 clamp(17px, 1.4vw, 21px)/1.5 var(--f-texto); letter-spacing: 0; color: var(--tinta-2); }
 
-.caps { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.caps { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.cap { text-shadow: 0 2px 18px #0B0B0B, 0 0 4px #0B0B0B; }
 .cap { position: absolute; left: var(--m); bottom: 9svh; display: grid; gap: 12px; max-width: min(420px, 34vw); opacity: 0; }
 .cap h2 { font-size: clamp(34px, 3.8vw, 60px); }
 .cap p:not(.eti) { color: var(--tinta-2); }
@@ -53,7 +54,7 @@ p { margin: 0; }
 .cap-fin h2 { font-size: clamp(48px, 7vw, 110px); }
 .cap-fin .b-boton { pointer-events: auto; }
 
-.mundo { position: absolute; inset: 0 calc(var(--desvio) * -1) 0 var(--desvio); display: grid; place-items: center; transform-style: preserve-3d; }
+.mundo { position: absolute; z-index: 1; inset: 0 calc(var(--desvio) * -1) 0 var(--desvio); display: grid; place-items: center; transform-style: preserve-3d; }
 .ventana { position: relative; width: var(--vw); height: var(--vh); transform-style: preserve-3d; border-radius: 10px;
   box-shadow: 0 0 0 1px #2A2D33, 0 60px 140px -40px rgba(0, 0, 0, 0.95); background: #101114; }
 .cara { position: absolute; inset: 0; transform-style: preserve-3d; opacity: 0; border-radius: 10px; }

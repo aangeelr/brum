@@ -162,7 +162,7 @@
     // 5b · Sevenpost Rig: gira al banco de siete postes (vídeo real) y se acerca al coche
     gira("sim", "rig", 8600);
     cap("rig", 8700, 9800);
-    tl.add(V, { scale: [1, 1.4], translateX: [0, -vw * 0.12], translateY: [0, -vh * 0.06], duration: 450, ease: "inOutCubic" }, 9000)
+    tl.add(V, { scale: [1, 1.3], translateX: [0, -vw * 0.06], translateY: [0, -vh * 0.06], duration: 450, ease: "inOutCubic" }, 9000)
       .add(V, { scale: 1, translateX: 0, translateY: 0, duration: 300, ease: "inOutCubic" }, 9500);
 
     // 6 · Carrera y setup: la tarjeta de gasolina se despega y entra la calculadora de presiones
