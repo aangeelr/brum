@@ -4,7 +4,7 @@
 @font-face { font-family: "Archivo"; src: url("../assets/fonts/archivo-italic.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: italic; font-display: swap; }
 
 :root {
-  --suelo: #0B0B0B; --borde: #26292E; --tinta: #F3F4F6; --tinta-2: #D1D5DB; --apagado: #9CA3AF;
+  --suelo: #0B0B0B; --borde: #26292E; --tinta: #F3F4F6; --tinta-2: #D1D5DB; --apagado: #B8BEC8;
   --naranja: #FF5A00; --verde: #21C354;
   --f-texto: "Archivo", "Segoe UI", system-ui, sans-serif;
   --m: clamp(16px, 4vw, 56px);
