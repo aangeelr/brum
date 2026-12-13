@@ -58,6 +58,8 @@
   // ---------- La línea de tiempo enganchada al scroll (13 600 = todo el recorrido) ----------
   let tl = null;
   const CAPITULOS = [700, 2200, 3000, 4600, 6600, 7600, 9200, 10400, 11600];   // inicio de cada capítulo
+  // Punto de cada capítulo al que lleva el menú: la ventana ya ha girado, está de frente y el rótulo se lee
+  const QUIETO = { 1: 900, 3: 3430, 6: 8030, 8: 10853 };
   function construye() {
     if (tl) { tl.revert(); }
     const vw = V.offsetWidth, vh = V.offsetHeight;
@@ -85,7 +87,7 @@
     };
 
     // 0 · Portada: la ventana está tumbada y se levanta
-    tl.add(V, { rotateX: [26, 0], rotateZ: [-5, 0], rotateY: [-12, 0], scale: [0.8, 1], translateY: [vh * 0.06, 0], translateX: [vw * 0.04, 0], duration: 700, ease: "inOutCubic" }, 0)
+    tl.add(V, { rotateX: [14, 0], rotateZ: [-2, 0], rotateY: [-10, 0], scale: [1, 1], translateY: [vh * 0.06, 0], translateX: [-vw * 0.05, 0], duration: 700, ease: "inOutCubic" }, 0)
       .add("[data-portada]", { opacity: [1, 0], translateY: [0, -160], duration: 450 }, 150)
       .add("[data-baja]", { opacity: [1, 0], duration: 150 }, 0);
 
@@ -202,7 +204,7 @@
   }
   $$("[data-ir]").forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault();
-    const t = CAPITULOS[+a.dataset.ir - 1] + 150;
+    const t = QUIETO[a.dataset.ir] ?? CAPITULOS[+a.dataset.ir - 1] + 150;
     const alto = recorrido.offsetHeight - innerHeight;
     scrollTo({ top: recorrido.offsetTop + (t / 13600) * alto, behavior: "smooth" });
   }));
@@ -218,6 +220,20 @@
     if (actual !== sigue.previo) { tl.seek(actual); sigue.previo = actual; }
     requestAnimationFrame(sigue);
   })();
+  const pase = $("[data-pase]"), fotos = pase ? $$("img", pase) : [];
+  let nPase = -1;                                     // -1 = En vivo (el vídeo de debajo)
+  setInterval(() => {
+    if (!fotos.length || actual > 30 || document.hidden) return;
+    const antes = fotos[nPase];
+    nPase = nPase + 1 >= fotos.length ? -1 : nPase + 1;
+    const ahora = fotos[nPase];
+    if (antes) animate(antes, { opacity: [1, 0], duration: 700, ease: "inOutQuad" });
+    if (ahora) animate(ahora, { opacity: [0, 1], scale: [1.04, 1], duration: 900, ease: "outQuad" });
+  }, 3000);
+  // Al empezar a bajar, vuelve la pantalla de En vivo para que el recorrido arranque desde ella
+  addEventListener("scroll", () => {
+    if (actual > 30 && nPase !== -1) { animate(fotos[nPase], { opacity: 0, duration: 300 }); nPase = -1; }
+  }, { passive: true });
   let espera;
   addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(construye, 250); });
 
