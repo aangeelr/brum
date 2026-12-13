@@ -48,16 +48,16 @@
   new IntersectionObserver(([e]) => videos.forEach((v) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()))).observe(recorrido);
 
   // ---------- El carrusel del final: todas las pantallas ----------
-  const MURO = ["vivo", "comp", "micro", "general", "can-neumaticos", "suspension", "can-matematicos", "can-slip_xy", "sim", "simfija", "rig", "rig-comp", "adel", "clasif", "datos", "tandas", "setup", "inicio", "ejercicios", "perfil", "tienda"];
+  const MURO = ["vivo", "comp3", "neum", "sim", "micro", "susp4", "rig", "clasif", "xy", "ia2", "datos", "adel", "mate", "tandas", "setup", "rig-comp", "general", "ejercicios", "perfil", "tienda"];
   const anillo = $("[data-anillo]");
   MURO.forEach((n) => { const i = new Image(); i.src = `assets/app/${n}.webp`; i.alt = ""; i.loading = "lazy"; anillo.appendChild(i); });
 
   // Con «menos movimiento» en el sistema se mantiene: todo lo mueve tu propio scroll, nada se anima solo
   // salvo el vídeo de la app (que ya se para fuera de la vista).
 
-  // ---------- La línea de tiempo enganchada al scroll (13 000 = todo el recorrido) ----------
+  // ---------- La línea de tiempo enganchada al scroll (13 600 = todo el recorrido) ----------
   let tl = null;
-  const CAPITULOS = [700, 2200, 3000, 4600, 6000, 7000, 8600, 9800, 11000];   // inicio de cada capítulo
+  const CAPITULOS = [700, 2200, 3000, 4600, 6600, 7600, 9200, 10400, 11600];   // inicio de cada capítulo
   function construye() {
     if (tl) { tl.revert(); }
     const vw = V.offsetWidth, vh = V.offsetHeight;
@@ -85,7 +85,7 @@
     };
 
     // 0 · Portada: la ventana está tumbada y se levanta
-    tl.add(V, { rotateX: [26, 0], rotateZ: [-5, 0], rotateY: [-12, 0], scale: [0.8, 1], translateY: [vh * 0.3, 0], translateX: [vw * 0.06, 0], duration: 700, ease: "inOutCubic" }, 0)
+    tl.add(V, { rotateX: [26, 0], rotateZ: [-5, 0], rotateY: [-12, 0], scale: [0.8, 1], translateY: [vh * 0.06, 0], translateX: [vw * 0.04, 0], duration: 700, ease: "inOutCubic" }, 0)
       .add("[data-portada]", { opacity: [1, 0], translateY: [0, -160], duration: 450 }, 150)
       .add("[data-baja]", { opacity: [1, 0], duration: 150 }, 0);
 
@@ -111,80 +111,87 @@
     }
     tl.add(V, { scale: 1, rotateX: 0, duration: 250 }, 2800);
 
-    // 3 · Telemetría: gira a Historial › Comparador, se inclina y despega el delta; entra la tabla de microsectores
+    // Etiqueta que explica una pieza: sale junto a ella (fx, fy = sitio en la ventana, de 0 a 1)
+    const etiq = (n, fx, fy, z, ini, fin, k = 1) => tl
+      .add(`[data-etiq="${n}"]`, { opacity: [0, 1], translateX: [(fx - 0.5) * vw * k, (fx - 0.5) * vw * k], translateY: [(fy - 0.5) * vh * k + 30, (fy - 0.5) * vh * k], translateZ: [z, z], duration: 160, ease: "outQuad" }, ini)
+      .add(`[data-etiq="${n}"]`, { opacity: 0, duration: 120 }, fin);
+
+    // 3 · Telemetría: gira a Historial › Comparador (tres vueltas) y despega tramos, delta y velocidad, cada uno con su etiqueta
     gira("vivo", "comp", 3000);
     cap("comp", 3100, 4600);
-    tl.add(V, { rotateX: [0, 22], rotateY: [0, -14], scale: [1, 0.84], duration: 400, ease: "inOutCubic" }, 3500)
-      .add('[data-pz="comp-tramos"]', { translateZ: [0, 320], duration: 400, ease: "outBack(1.3)" }, 3560)
-      .add('[data-pz="comp-delta"]', { translateZ: [0, 230], scale: [1, 1.06], duration: 400, ease: "outBack(1.3)" }, 3600)
-      .add('[data-pz="comp-vel"]', { translateZ: [0, 120], duration: 400, ease: "outBack(1.3)" }, 3640)
-      .add('[data-suelta="micro"]', { opacity: [0, 1], translateY: [vh * 0.9, vh * 0.16], translateZ: [100, 380], rotateX: [-35, 0], duration: 360, ease: "outCubic" }, 4000)
-      .add('[data-suelta="micro"]', { opacity: 0, translateZ: 900, duration: 200 }, 4380)
-      .add('[data-pz^="comp-"]', { translateZ: 0, scale: 1, duration: 220 }, 4380)
+    tl.add(V, { rotateX: [0, 18], rotateY: [0, -10], scale: [1, 0.84], duration: 400, ease: "inOutCubic" }, 3450)
+      .add('[data-pz="comp-tramos"]', { translateZ: [0, 300], duration: 400, ease: "outBack(1.3)" }, 3500)
+      .add('[data-pz="comp-delta"]', { translateZ: [0, 210], scale: [1, 1.05], duration: 400, ease: "outBack(1.3)" }, 3540)
+      .add('[data-pz="comp-vel"]', { translateZ: [0, 110], duration: 400, ease: "outBack(1.3)" }, 3580);
+    etiq("tramos", 0.32, 0.26, 360, 3800, 4300, 0.84);
+    etiq("delta", 0.7, 0.4, 280, 3860, 4300, 0.84);
+    etiq("vel", 0.3, 0.86, 200, 3920, 4300, 0.84);
+    tl.add('[data-pz^="comp-"]', { translateZ: 0, scale: 1, duration: 220 }, 4380)
       .add(V, { rotateX: 0, rotateY: 0, scale: 1, duration: 220 }, 4380);
 
-
-    // 3b · Todos los canales: gira a Suspensión y salen en abanico las demás pestañas de la telemetría
-    gira("comp", "susp", 4600);
-    cap("canales", 4700, 6000);
-    const CANALES = $$('[data-suelta^="can-"]');
-    tl.add(V, { scale: [1, 0.78], translateZ: [0, -260], rotateX: [0, 8], duration: 350 }, 4950);
-    CANALES.forEach((el, i) => {
-      const k = i - (CANALES.length - 1) / 2;
-      tl.add(el, { opacity: [0, 1], translateX: [0, k * vw * 0.24], translateY: [0, -vh * 0.06 + Math.abs(k) * vh * 0.1], translateZ: [-260, 240 - Math.abs(k) * 70],
-        rotateY: [0, k * -16], rotateZ: [0, k * 2], scale: [0.4, 0.46], duration: 420, ease: "outBack(1.2)" }, 5000 + i * 60);
-    });
-    tl.add(CANALES, { opacity: 0, translateX: 0, translateY: 0, translateZ: -300, rotateY: 0, duration: 260, delay: stagger(30), ease: "inQuad" }, 5650)
-      .add(V, { scale: 1, translateZ: 0, rotateX: 0, duration: 260 }, 5720);
+    // 3b · Todos los canales: gira a Neumáticos y despega las temperaturas de las cuatro ruedas; luego Suspensión con sus histogramas
+    gira("comp", "neum", 4600);
+    cap("canales", 4700, 6600);
+    tl.add(V, { rotateX: [0, 16], rotateY: [0, -10], translateX: [0, -vw * 0.06], scale: [1, 0.84], duration: 300, ease: "inOutCubic" }, 5000)
+      .add('[data-pz="neum"]', { translateZ: [0, 300], scale: [1, 1.1], duration: 380, ease: "outBack(1.3)" }, 5050);
+    etiq("neum", 0.5, 0.3, 380, 5150, 5480, 0.86);
+    tl.add('[data-pz="neum"]', { translateZ: 0, scale: 1, duration: 120 }, 5500)
+      .add(V, { rotateX: 0, rotateY: 0, translateX: 0, scale: 1, duration: 120 }, 5500);
+    gira("neum", "susp", 5650);
+    tl.add(V, { rotateX: [0, -14], rotateY: [0, -12], scale: [1, 0.86], duration: 300, ease: "inOutCubic" }, 6060)
+      .add('[data-pz="susp"]', { translateZ: [0, 280], scale: [1, 1.08], duration: 380, ease: "outBack(1.3)" }, 6100);
+    etiq("susp", 0.5, 0.52, 360, 6200, 6440, 0.86);
+    tl.add('[data-pz="susp"]', { translateZ: 0, scale: 1, duration: 120 }, 6450)
+      .add(V, { rotateX: 0, rotateY: 0, scale: 1, duration: 120 }, 6450);
 
     // 4 · Asistente IA: el panel entra por la derecha y se despega un poco
-    gira("susp", "general", 6000);
-    cap("ia", 6100, 6800);
-    tl.add(V, { rotateY: [0, 16], duration: 300 }, 6350)
-      .add('[data-pz="ia"]', { translateX: ["110%", "0%"], opacity: [0, 1], duration: 300, ease: "outCubic" }, 6400)
-      .add('[data-pz="ia"]', { translateZ: [0, 160], duration: 220, ease: "outBack(1.4)" }, 6580)
-      .add(V, { rotateY: 0, duration: 200 }, 6790);
+    gira("susp", "general", 6600);
+    cap("ia", 6700, 7400);
+    tl.add(V, { rotateY: [0, 16], duration: 300 }, 6950)
+      .add('[data-pz="ia"]', { translateX: ["110%", "0%"], opacity: [0, 1], duration: 300, ease: "outCubic" }, 7000)
+      .add('[data-pz="ia"]', { translateZ: [0, 160], duration: 220, ease: "outBack(1.4)" }, 7180)
+      .add(V, { rotateY: 0, duration: 200 }, 7390);
 
     // 5 · Simulación: gira a Simulación y las gráficas del resultado salen en abanico
-    gira("general", "sim", 7000);
-    cap("sim", 7100, 8600);
-    tl.add(V, { translateX: [0, -vw * 0.26], rotateY: [0, 30], scale: [1, 0.66], duration: 420, ease: "inOutCubic" }, 7450);
+    gira("general", "sim", 7600);
+    cap("sim", 7700, 9200);
+    tl.add(V, { translateX: [0, -vw * 0.26], rotateY: [0, 30], scale: [1, 0.66], duration: 420, ease: "inOutCubic" }, 8050);
     const SIM = [["sim-cab", -0.34, 300], ["sim-vel", -0.12, 260], ["sim-pedales", 0.14, 220], ["sim-ruedas", 0.36, 180]];
     SIM.forEach(([n, fy, z], i) => tl.add(`[data-suelta="${n}"]`, {
       opacity: [0, 1], translateX: [-(vw * 0.26), vw * 0.2], translateY: [0, vh * fy * 1.6],
-      translateZ: [0, z], rotateY: [30, -14], scale: [0.3, 0.8], duration: 420, ease: "outCubic" }, 7550 + i * 70));
+      translateZ: [0, z], rotateY: [30, -14], scale: [0.3, 0.8], duration: 420, ease: "outCubic" }, 8150 + i * 70));
     tl.add('[data-suelta="sim-mapa"]', { opacity: [0, 1], translateX: [0, -(vw * 0.02)], translateY: [0, -(vh * 0.42)],
-      translateZ: [0, 420], rotate: [-200, 0], scale: [0.2, 1.25], duration: 500, ease: "outBack(1.2)" }, 7750)
-      .add('[data-suelta^="sim-"]', { opacity: 0, translateZ: -400, duration: 260, delay: stagger(30), ease: "inQuad" }, 8250)
-      .add(V, { translateX: 0, rotateY: 0, scale: 1, duration: 300 }, 8300);
+      translateZ: [0, 420], rotate: [-200, 0], scale: [0.2, 1.25], duration: 500, ease: "outBack(1.2)" }, 8350)
+      .add('[data-suelta^="sim-"]', { opacity: 0, translateZ: -400, duration: 260, delay: stagger(30), ease: "inQuad" }, 8850)
+      .add(V, { translateX: 0, rotateY: 0, scale: 1, duration: 300 }, 8900);
 
 
     // 5b · Sevenpost Rig: gira al banco de siete postes (vídeo real) y se acerca al coche
-    gira("sim", "rig", 8600);
-    cap("rig", 8700, 9800);
-    tl.add(V, { scale: [1, 1.3], translateX: [0, -vw * 0.06], translateY: [0, -vh * 0.06], duration: 450, ease: "inOutCubic" }, 9000)
-      .add(V, { scale: 1, translateX: 0, translateY: 0, duration: 300, ease: "inOutCubic" }, 9500);
+    gira("sim", "rig", 9200);
+    cap("rig", 9300, 10400);
+    tl.add(V, { scale: [1, 1.3], translateX: [0, -vw * 0.06], translateY: [0, -vh * 0.06], duration: 450, ease: "inOutCubic" }, 9600)
+      .add(V, { scale: 1, translateX: 0, translateY: 0, duration: 300, ease: "inOutCubic" }, 10100);
 
     // 6 · Carrera y setup: la tarjeta de gasolina se despega y entra la calculadora de presiones
-    gira("rig", "clasif", 9850);
-    cap("carrera", 9950, 11000);
-    tl.add(V, { rotateX: [0, 14], rotateY: [0, 20], scale: [1, 0.88], duration: 350 }, 10250)
-      .add('[data-pz="clasif"]', { translateZ: [0, 260], scale: [1, 1.04], duration: 350, ease: "outBack(1.4)" }, 10300)
+    gira("rig", "clasif", 10450);
+    cap("carrera", 10550, 11600);
+    tl.add(V, { rotateX: [0, 14], rotateY: [0, 20], scale: [1, 0.88], duration: 350 }, 10850)
+      .add('[data-pz="clasif"]', { translateZ: [0, 260], scale: [1, 1.04], duration: 350, ease: "outBack(1.4)" }, 10900)
       .add('[data-suelta="presiones"]', { opacity: [0, 1], translateX: [-(vw * 0.6), vw * 0.08], translateY: [vh * 0.7, vh * 0.12],
-        translateZ: [0, 360], rotateY: [-40, 20], rotateX: [0, 14], scale: [0.5, 0.7], duration: 420, ease: "outCubic" }, 10450)
-      .add('[data-suelta="presiones"]', { opacity: 0, translateZ: 900, duration: 200 }, 10850)
-      .add('[data-pz="clasif"]', { translateZ: 0, scale: 1, duration: 200 }, 10850)
-      .add(V, { rotateX: 0, rotateY: 0, scale: 1, duration: 200 }, 10850);
+        translateZ: [0, 360], rotateY: [-40, 20], rotateX: [0, 14], scale: [0.5, 0.7], duration: 420, ease: "outCubic" }, 11050)
+      .add('[data-suelta="presiones"]', { opacity: 0, translateZ: 900, duration: 200 }, 11450)
+      .add('[data-pz="clasif"]', { translateZ: 0, scale: 1, duration: 200 }, 11450)
+      .add(V, { rotateX: 0, rotateY: 0, scale: 1, duration: 200 }, 11450);
 
     // 7 · Final: la ventana se encoge y aparecen todas las pantallas en un carrusel que gira con el scroll
     const desvio = parseFloat(getComputedStyle($(".mundo")).left) || 0;
-    tl.add(".mundo", { translateX: [0, -desvio], duration: 350 }, 11050)
-      .add(V, { scale: [1, 0.3], opacity: [1, 0], translateZ: [0, -600], duration: 350, ease: "inCubic" }, 11050)
-      .add(anillo, { translateZ: [-R * 2.4, -R * 1.25], rotateX: [-14, -8], duration: 500, ease: "outCubic" }, 11100)
-      .add($$("img", anillo), { opacity: [0, 1], duration: 250, delay: stagger(18) }, 11150)
-      .add(anillo, { rotateY: [0, -300], duration: 1450, ease: "linear" }, 11150);
-    cap("fin", 11900, 0);
-    tl.add({}, { duration: 1 }, 12999);   // la línea de tiempo dura justo 13 000
+    tl.add(".mundo", { translateX: [0, -desvio], duration: 350 }, 11650)
+      .add(V, { scale: [1, 0.3], opacity: [1, 0], translateZ: [0, -600], duration: 350, ease: "inCubic" }, 11650)
+      .add(anillo, { translateZ: [-R * 2.4, -R * 1.25], rotateX: [-14, -8], duration: 500, ease: "outCubic" }, 11700)
+      .add($$("img", anillo), { opacity: [0, 1], duration: 250, delay: stagger(18) }, 11750)
+      .add(anillo, { rotateY: [0, -300], duration: 1450, ease: "linear" }, 11750);
+    cap("fin", 12500, 0);
+    tl.add({}, { duration: 1 }, 13599);   // la línea de tiempo dura justo 13 600
   }
 
   // Puntos de la derecha y menú: en qué capítulo estás
@@ -197,7 +204,7 @@
     e.preventDefault();
     const t = CAPITULOS[+a.dataset.ir - 1] + 150;
     const alto = recorrido.offsetHeight - innerHeight;
-    scrollTo({ top: recorrido.offsetTop + (t / 13000) * alto, behavior: "smooth" });
+    scrollTo({ top: recorrido.offsetTop + (t / 13600) * alto, behavior: "smooth" });
   }));
 
   construye();
@@ -252,6 +259,13 @@
   const cascada = (sel, props) => { const el = $(sel); if (!el) return; [...el.children].forEach((c) => (c.style.opacity = 0));
     onScroll({ target: el, enter: { target: "top", container: "bottom-=12%" }, onEnter: () => animate(el.children, props) }); };
   cascada("[data-pasos]", { opacity: [0, 1], translateY: [30, 0], duration: 600, delay: stagger(140), ease: "outExpo" });
+  cascada("[data-ia-lista]", { opacity: [0, 1], translateX: [60, 0], duration: 700, delay: stagger(110), ease: "outExpo" });
+  const racha = $("[data-racha]");
+  if (racha) {
+    $$("i", racha).forEach((b) => (b.style.transform = "scaleY(0)"));
+    onScroll({ target: racha, enter: { target: "top", container: "bottom-=10%" },
+      onEnter: () => animate($$("i", racha), { scaleY: [0, 1], duration: 900, delay: stagger(140), ease: "outElastic(1, .7)" }) });
+  }
   cascada("[data-aca]", { opacity: [0, 1], translateY: [80, 0], rotateX: [25, 0], duration: 900, delay: stagger(120), ease: "outExpo" });
 
   // ---------- Feedback: el formulario sale de la pestaña Inicio ----------

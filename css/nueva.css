@@ -36,7 +36,7 @@ p { margin: 0; }
 @media (max-width: 820px) { .b-menu { display: none; } .b-barra .b-boton-s { margin-left: auto; } }
 
 /* ---------- El recorrido: 14 pantallas de alto, el escenario se queda fijo ---------- */
-.recorrido { position: relative; height: 1900svh; }
+.recorrido { position: relative; height: 1990svh; }
 .escenario { position: sticky; top: 0; height: 100svh; overflow: hidden; perspective: 2000px; perspective-origin: 50% 45%;
   background: radial-gradient(70% 55% at 50% 55%, #17181C 0%, var(--suelo) 70%); }
 
@@ -103,6 +103,36 @@ p { margin: 0; }
 .sims { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .sims li { padding: 14px 22px; border: 1px solid var(--borde); border-radius: 999px; font-size: clamp(17px, 1.6vw, 24px); font-weight: 700; }
 .sims small { margin-left: 6px; font-size: 12px; color: #FFB020; }
+/* Etiquetas que explican cada pieza despegada */
+.etiq { position: absolute; left: 50%; top: 50%; margin: 0; translate: -50% -50%; opacity: 0; pointer-events: none; white-space: nowrap;
+  padding: 7px 12px; border-radius: 6px; background: var(--naranja); color: #0B0B0B; font-weight: 800; font-size: clamp(12px, 1vw, 15px);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.8); }
+
+/* Asistente IA */
+.ia { display: grid; gap: 40px; padding: clamp(96px, 12vw, 180px) var(--m); border-top: 1px solid #1B1D21;
+  background: radial-gradient(60% 50% at 80% 40%, rgba(151, 117, 250, 0.12), transparent 70%); }
+.ia .eti { color: #B197FC; }
+.ia-cab { display: grid; gap: 18px; max-width: 820px; }
+.ia-cab h2 { font-size: clamp(44px, 6vw, 96px); }
+.ia-cab p:not(.eti) { color: var(--tinta-2); font-size: clamp(18px, 1.4vw, 21px); }
+.ia-cuerpo { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; perspective: 1600px; }
+.ia-img { width: 100%; border-radius: 10px; box-shadow: 0 0 0 1px #2A2D33, 0 40px 90px -40px rgba(0, 0, 0, 0.9); }
+.ia-lista { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ia-lista li { display: grid; gap: 4px; padding: 14px 16px; border-left: 3px solid #9775FA; background: #121317; border-radius: 0 8px 8px 0; }
+.ia-lista b { font-size: 18px; }
+.ia-lista span { color: var(--apagado); font-size: 15px; }
+.ia-lista em { font-style: normal; color: #D0BFFF; white-space: nowrap; }
+@media (max-width: 900px) { .ia-cuerpo { grid-template-columns: 1fr; } }
+
+/* Racha: lo que paga cada día seguido */
+.racha { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; gap: 8px; aspect-ratio: 16 / 10; padding: 14px 14px 46px;
+  border-radius: 8px; background: #111215; box-shadow: 0 0 0 1px #2A2D33; }
+.racha > div { display: grid; grid-template-rows: auto 1fr auto; height: 100%; justify-items: center; gap: 4px; }
+.racha i { align-self: end; width: 100%; height: var(--h); border-radius: 4px 4px 0 0; background: linear-gradient(#FF7A00, #FF5A00); transform-origin: bottom; }
+.racha b { align-self: end; font-size: 13px; }
+.racha span { font-size: 11px; color: var(--apagado); }
+.racha .hitos { position: absolute; left: 14px; right: 14px; bottom: 10px; margin: 0; font-size: 11px; color: var(--apagado); }
+
 /* Mejorar no es una línea recta */
 .motiva { display: grid; grid-template-columns: 0.8fr 1.4fr; gap: 24px 56px; align-items: center; padding: clamp(96px, 12vw, 180px) var(--m); border-top: 1px solid #1B1D21; }
 .motiva h2 { font-size: clamp(40px, 5vw, 80px); }
